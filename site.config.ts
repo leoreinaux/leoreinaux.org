@@ -150,9 +150,12 @@ export const site: SiteConfig = {
       AASM: 'A A S M',
       DPO: 'D P O',
       ECA: 'Éca',
+      IA: 'i-á',
       ID: 'I D',
       OUP: 'O U P',
       UBC: 'U B C',
+      // Nomes em inglês que a voz lê com sotaque errado.
+      'Deep Research': 'Dip Rissêrtch',
     },
   },
   podcast: {
