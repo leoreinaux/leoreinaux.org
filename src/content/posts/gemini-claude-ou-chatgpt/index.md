@@ -115,7 +115,6 @@ Se este texto foi útil, [a newsletter do leoreinaux.org](https://leoreinaux.org
 
 - [Google, Canvas no Gemini](https://gemini.google/overview/canvas/)
 - [Google, Deep Research no app Gemini](https://support.google.com/gemini/answer/15719111)
-- [OpenAI, Canvas no ChatGPT](https://help.openai.com/pt-br/articles/9930697)
 - [OpenAI, Projetos no ChatGPT](https://help.openai.com/en/articles/10169521)
 - [Anthropic, artefatos no Claude](https://support.claude.com/en/articles/17153992)
 - [Anthropic, Projetos no Claude](https://support.claude.com/en/articles/9517075)
