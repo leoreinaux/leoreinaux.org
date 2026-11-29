@@ -7,6 +7,7 @@ cover:
   src: ./capa.png
   alt: 'Capa com o título "Gemini, Claude ou ChatGPT?" em letras escuras sobre fundo creme, a frase "O que importa é como a gente usa" logo abaixo, a etiqueta "Tecnologia" e um traço em laranja acima do título, uma grade de pontos à direita com alguns pontos laranja e, no rodapé, o endereço leoreinaux.org.'
 tags:
+  - tecnologia
   - inteligência artificial
   - Gemini
   - Claude
