@@ -36,7 +36,7 @@ Isso combina com o que vivi. A IA começa como uma ferramenta de busca melhorada
 
 A pergunta que mais ouço é qual das três é a melhor. Eu acho que, para o uso do dia a dia, elas ficaram parecidas. O que muda é o nome de cada recurso e onde ele fica. Vale mais conhecer o que existe do que escolher um lado.
 
-**Para escrever.** As três têm um espaço de edição ao lado da conversa, onde o texto fica aberto e pode ser ajustado por partes. No ChatGPT e no Gemini ele se chama Canvas. No Claude, aparece como artefato. Isso ajuda quando o texto é longo, porque não é preciso pedir tudo de novo para mudar um parágrafo.
+**Para escrever.** As três têm um espaço onde o texto fica aberto e pode ser ajustado por partes. No Gemini ele se chama Canvas e fica ao lado da conversa. No ChatGPT, o rascunho aparece num bloco de escrita dentro da própria resposta, onde dá para selecionar um trecho e pedir a mudança só nele. No Claude, aparece como artefato. Isso ajuda quando o texto é longo, porque não é preciso pedir tudo de novo para mudar um parágrafo.
 
 **Para estudar.** O Google tem o NotebookLM, um aplicativo à parte onde a gente coloca os próprios materiais (PDFs, anotações, links) e conversa só com eles. No ChatGPT e no Claude, os Projetos fazem algo parecido: guardam arquivos e instruções sobre um assunto, e cada conversa nova já começa com esse contexto. É assim que tenho organizado minhas leituras: anotações de um livro num lugar só, perguntas para aprofundar o que li e pedidos de próximas indicações a partir do que já gostei.
 
@@ -115,6 +115,7 @@ Se este texto foi útil, [a newsletter do leoreinaux.org](https://leoreinaux.org
 
 - [Google, Canvas no Gemini](https://gemini.google/overview/canvas/)
 - [Google, Deep Research no app Gemini](https://support.google.com/gemini/answer/15719111)
+- [OpenAI, Blocos de escrita e de código no ChatGPT](https://help.openai.com/en/articles/20001246)
 - [OpenAI, Projetos no ChatGPT](https://help.openai.com/en/articles/10169521)
 - [Anthropic, artefatos no Claude](https://support.claude.com/en/articles/17153992)
 - [Anthropic, Projetos no Claude](https://support.claude.com/en/articles/9517075)
