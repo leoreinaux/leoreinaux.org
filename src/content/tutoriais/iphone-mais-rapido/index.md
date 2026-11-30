@@ -18,7 +18,7 @@ Os caminhos são os do iOS 27, a versão atual. Quase tudo vale também para o i
 
 ## O que você precisa
 
-- Um iPhone com iOS 26 ou 27 (a maioria das dicas vale para versões anteriores)
+- Um iPhone 11, 12, 13 ou mais novo, com iOS 26 ou 27 (a maioria das dicas vale para versões anteriores)
 - Uns 20 minutos
 - Wi-Fi e o carregador, para o passo da atualização
 
@@ -69,7 +69,7 @@ Este é o passo que mais faz diferença num iPhone com alguns anos de uso. Uma b
 
 Se o texto disser que a bateria fornece o desempenho de pico normal, ela não está segurando o iPhone. Se mencionar que o gerenciamento de desempenho foi aplicado depois de um desligamento inesperado, a bateria está limitando o aparelho ([Tecnoblog](https://tecnoblog.net/responde/como-ver-a-saude-da-bateria-do-iphone/)).
 
-A referência da Apple é 80% de capacidade máxima. Os modelos até o iPhone 14 chegam a esse ponto por volta de 500 ciclos completos de carga; a linha do iPhone 15, por volta de 1.000 ([Engadget, 2024](https://www.engadget.com/apple-says-the-iphone-15s-battery-has-double-the-promised-lifespan-213736866.html)). Abaixo de 80%, trocar a bateria numa loja da Apple ou numa assistência autorizada costuma devolver a velocidade original, por bem menos do que um aparelho novo.
+A referência da Apple é 80% de capacidade máxima. Os modelos até o iPhone 14, como o iPhone 11, o 12 e o 13, chegam a esse ponto por volta de 500 ciclos completos de carga; a linha do iPhone 15, por volta de 1.000 ([Engadget, 2024](https://www.engadget.com/apple-says-the-iphone-15s-battery-has-double-the-promised-lifespan-213736866.html)). Abaixo de 80%, trocar a bateria numa loja da Apple ou numa assistência autorizada costuma devolver a velocidade original, por bem menos do que um aparelho novo.
 
 ## Passo 5: confira o modo de energia
 
@@ -82,7 +82,7 @@ Na mesma tela fica o **Consumo Adaptável**, que vem ligado no iPhone 17, no 17 
 
 ## Passo 6: diminua os efeitos visuais
 
-Estes ajustes não deixam o processador mais rápido, mas o iPhone passa a *parecer* mais rápido: as transições ficam mais curtas e o sistema tem menos efeitos para desenhar. Num aparelho mais antigo, a diferença aparece.
+Estes ajustes não deixam o processador mais rápido, mas o iPhone passa a *parecer* mais rápido: as transições ficam mais curtas e o sistema tem menos efeitos para desenhar. Num aparelho mais antigo, como um iPhone 11, 12 ou 13, a diferença aparece.
 
 1. **Reduzir Movimento.** Em **Ajustes > Acessibilidade > Movimento**, ative **Reduzir Movimento**. As animações de zoom ao abrir e fechar apps viram um esmaecimento rápido, e os efeitos de "líquido" do visual Liquid Glass ficam mais contidos ([Apple, em inglês](https://support.apple.com/guide/iphone/customize-onscreen-motion-iph0b691d3ed/ios)).
 2. **Liquid Glass.** No iOS 27, a opção fica em **Ajustes > Aparência > Liquid Glass**, num controle deslizante: quanto mais para a direita, mais opaco e menos transparente fica o vidro ([MacRumors, 2026](https://www.macrumors.com/how-to/ios-27-tone-down-liquid-glass-transparency/)). No iOS 26.1 em diante, está em **Ajustes > Tela e Brilho > Liquid Glass**, com as opções "Transparente" e "Tingido". Ajuda mais na leitura do que na velocidade.
@@ -119,7 +119,7 @@ Se o iPhone continuar lento depois de todos os passos, há duas saídas, da mais
 1. **Redefinir todos os ajustes.** Em **Ajustes > Geral > Transferir ou Redefinir o iPhone > Redefinir**, escolha **Redefinir Todos os Ajustes**. Não apaga fotos, apps nem dados, mas volta todos os ajustes ao padrão: senhas de Wi-Fi, tela de início, notificações e as escolhas deste tutorial. Desfaz alguma configuração esquecida que esteja pesando.
 2. **Apagar e configurar como novo.** Faça um backup, apague o iPhone em **Transferir ou Redefinir o iPhone > Apagar Conteúdo e Ajustes** e, ao configurar, entre na sua conta para trazer fotos, contatos e mensagens pelo iCloud. Restaurar o backup completo também funciona, mas pode trazer de volta o que causava o problema.
 
-Se nem assim melhorar, o limite pode ser o próprio aparelho: cada versão nova do iOS pede um pouco mais dos modelos mais antigos que ela ainda suporta. Antes de trocar de iPhone, porém, confira a bateria (passo 4). Muitas vezes é ela.
+Se nem assim melhorar, o limite pode ser o próprio aparelho: cada versão nova do iOS pede um pouco mais dos modelos mais antigos que ela ainda suporta, e o iPhone 11 é o mais antigo que ainda recebe o iOS 27. Antes de trocar de iPhone, porém, confira a bateria (passo 4). Muitas vezes é ela.
 
 ## Resumo
 

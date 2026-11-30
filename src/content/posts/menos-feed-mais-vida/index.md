@@ -1,5 +1,5 @@
 ---
-title: 'Menos feed, mais vida: como usar as redes sociais de um jeito consciente'
+title: 'Menos feed, mais vida: redes sociais de um jeito consciente'
 description: Quanto tempo passamos nas redes, o que isso faz com a cabeça e o sono, e mudanças simples para usar as redes de um jeito mais consciente.
 summary: Na semana passada, vi que passo 2,7 horas por dia nas redes sociais, e o brasileiro passa, em média, 3h37. Este texto junta o que a ciência diz sobre o efeito disso na cabeça e no corpo, da gangorra da dopamina à comparação social, do design que nos prende ao sono. Também mostra o que ainda está em debate, os riscos para crianças e adolescentes e as leis recentes no Brasil. No fim, conto as três mudanças que fiz sem sair das redes e proponho um desafio de 7 dias para quem quiser testar.
 pubDate: 2026-11-07
@@ -141,7 +141,7 @@ Se quiser testar na prática, aqui vai uma sugestão de roteiro. Uma mudança pe
 | 6 | Trocar uma rolagem por uma conversa: uma mensagem ou ligação para alguém próximo | A diferença entre uso passivo e intencional |
 | 7 | Ver de novo o tempo de tela e comparar com o dia 1 | O que mudou no número e em como você se sente |
 
-Vale anotar, a cada dia, como foi o sono e o humor. Os estudos mostram que uma semana já pode fazer diferença, mas o mais importante é o que você percebe em si mesmo.
+Vale anotar, a cada dia, como foi o sono e o humor. Os estudos mostram que uma semana já pode fazer diferença, mas o mais importante é o que você percebe em si mesmo. Se quiser levar o teste para além da semana, o primeiro passo está em [Por onde começar a cuidar de si](https://leoreinaux.org/posts/por-onde-comecar-a-cuidar-de-si).
 
 ## Menos feed, mais vida
 

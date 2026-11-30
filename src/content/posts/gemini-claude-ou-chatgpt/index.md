@@ -85,7 +85,7 @@ Alguns ajustes levam pouco tempo e evitam repetir as mesmas explicações em tod
 
 Se o caminho indicado não bater com a sua tela, a central de ajuda de cada empresa costuma trazer a versão mais recente.
 
-No Gemini, esse controle passa pela atividade: ao desligá-la, as conversas também deixam de ficar no histórico. Mesmo assim, o Google informa que guarda as conversas por um período e que parte delas pode ser lida por revisores humanos. Por isso, vale não colocar ali nada que você não colocaria num e-mail para um desconhecido: documentos, senhas, dados de saúde ou informações de outras pessoas.
+No Gemini, esse controle passa pela atividade: ao desligá-la, as conversas também deixam de ficar no histórico. Mesmo assim, o Google informa que guarda as conversas por um período e que parte delas pode ser lida por revisores humanos. Por isso, vale não colocar ali nada que você não colocaria num e-mail para um desconhecido: documentos, senhas, dados de saúde ou informações de outras pessoas. O rastro que o celular e os apps já deixam, mesmo fora dessas conversas, está em [Meu celular está me escutando?](https://leoreinaux.org/posts/meu-celular-esta-me-escutando).
 
 **Existe um modo para conversas avulsas.** Para uma pergunta que não precisa ficar guardada, as três oferecem algum tipo de conversa temporária. No ChatGPT, o chat temporário não aparece no histórico, não usa nem atualiza a memória e não é usado para treinar os modelos. No app do Claude para celular, esse modo se chama Anônimo e fica no ícone de fantasminha, no canto superior direito.
 

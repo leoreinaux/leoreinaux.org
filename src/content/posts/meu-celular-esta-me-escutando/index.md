@@ -1,6 +1,6 @@
 ---
-title: 'Meu celular está me escutando? O que descobri sobre o rastro que a gente deixa na internet'
-description: Quem sabe o que você faz na internet, como fica sabendo, o que isso muda na sua vida e o que dá para fazer
+title: 'Meu celular está me escutando? O rastro que a gente deixa'
+description: Quem sabe o que você faz na internet, como fica sabendo, o que isso muda na sua vida e o que dá para fazer sem sumir da internet.
 summary: 'Abri a tela do Instagram que mostra quais empresas contaram para a Meta o que eu faço fora do app. Apareceram 31. Dias depois, o arquivo completo mostrou outro número: 5.336 anunciantes. Fui entender quem sabe o que a gente faz na internet, como fica sabendo e o que dá para fazer.'
 pubDate: 2026-11-14
 cover:
@@ -61,7 +61,7 @@ Quem mais aparecia eram empresas do Google, em 88% dos apps, e do Facebook, em 4
 
 Um cuidado: o estudo mede o que o app *pode* enviar, não o que envia sempre. Parte desse fluxo serve para estatísticas e para corrigir erros, e o Google contestou a metodologia. Três anos depois, outro estudo do mesmo grupo comparou 2 milhões de apps antes e depois da lei europeia de proteção de dados. O rastreamento quase não mudou ([Kollnig et al., 2021](https://policyreview.info/articles/analysis/and-after-gdpr-tracking-mobile-apps)).
 
-## Meu celular está me escutando?
+## O celular escuta nossas conversas?
 
 Às vezes falo de um assunto perto do celular e, pouco depois, aparece anúncio sobre ele. Fica parecendo que o aparelho está ouvindo a conversa. Muita gente tem essa sensação, e alguns pesquisadores resolveram testá-la.
 
@@ -77,7 +77,7 @@ Porque o rastreamento "normal" já é preciso o bastante. A plataforma sabe onde
 
 As pistas que a gente deixa dizem muito. Um estudo da Universidade de Cambridge com mais de 58 mil voluntários usou só as curtidas no Facebook. Com elas, acertou a opinião política de uma pessoa em 85% dos casos e a religião em 82% ([Kosinski et al., 2013](https://pmc.ncbi.nlm.nih.gov/articles/PMC3625324)). Isso em 2013, com muito menos dados do que existem hoje.
 
-Ou seja: nem precisa ouvir. O que você curte, compra e pesquisa já conta muita coisa que você nunca disse em voz alta.
+Ou seja: nem precisa ouvir. O que você curte, compra e pesquisa já conta muita coisa que você nunca disse em voz alta. Sobre o que a gente conta para o Gemini, o Claude e o ChatGPT, inclusive o que vale não compartilhar, escrevi em [Gemini, Claude ou ChatGPT?](https://leoreinaux.org/posts/gemini-claude-ou-chatgpt).
 
 E tem o nosso cérebro. A gente lembra das vezes em que o anúncio "acertou" e esquece das centenas que não tinham nada a ver.
 
