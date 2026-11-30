@@ -57,7 +57,7 @@ E seis estudos de 2015, com 2.274 pessoas, ajudam a explicar o porquê. Brian Ga
 
 ### Arrumar o caminho
 
-Por isso, para mim, disciplina é menos aguentar e mais arrumar o caminho: diminuir as tentações e deixar o hábito trabalhar. Se a ideia é ler mais, ajuda deixar o livro na mesa de cabeceira e o celular em outro cômodo. Se é treinar de manhã, ajuda deixar a roupa separada na noite anterior. Cada obstáculo a menos é uma decisão a menos para tomar no momento difícil.
+Por isso, para mim, disciplina é menos aguentar e mais arrumar o caminho: diminuir as tentações e deixar o hábito trabalhar. Se a ideia é ler mais, ajuda deixar o livro na mesa de cabeceira e o celular em outro cômodo. Se é passar menos tempo nas redes, contei o que eu fiz em [Menos feed, mais vida](https://leoreinaux.org/posts/menos-feed-mais-vida). Se é treinar de manhã, ajuda deixar a roupa separada na noite anterior. Cada obstáculo a menos é uma decisão a menos para tomar no momento difícil.
 
 ## Quando X, faço Y
 

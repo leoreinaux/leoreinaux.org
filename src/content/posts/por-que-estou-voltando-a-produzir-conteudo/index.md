@@ -21,7 +21,7 @@ Foi dessa inquietação que nasceu a decisão de voltar a produzir conteúdo.
 
 Digo voltar porque já fiz isso antes. Entre 2008 e 2013, mantive um blog sobre inovação e negócios. Era um espaço onde eu organizava ideias, compartilhava o que estava aprendendo e conhecia outras pessoas que produziam conteúdo ou trabalhavam com tecnologia.
 
-Em algum momento, a vida profissional pediu mais de mim. Decidi me dedicar ao trabalho e a começar uma empresa, e escrever foi ficando para depois. Não me arrependo dessa escolha. Os anos seguintes me ensinaram muito, sobre tecnologia, sobre pessoas e sobre mim mesmo. Mas sempre ficou a sensação de que parte desse aprendizado merecia sair da minha cabeça e chegar a outras pessoas.
+Em algum momento, a vida profissional pediu mais de mim. Decidi me dedicar ao trabalho e a começar uma empresa, e escrever foi ficando para depois. Não me arrependo dessa escolha. Os anos seguintes me ensinaram muito, sobre tecnologia, sobre pessoas e sobre mim mesmo. Mas sempre ficou a sensação de que parte desse aprendizado merecia sair da minha cabeça e chegar a outras pessoas. Um resumo de quem escreve está na página [sobre](https://leoreinaux.org/sobre).
 
 ## O que mudou desde então
 
@@ -47,7 +47,7 @@ O segundo é para dentro. Escrever é uma das melhores formas que conheço de ap
 
 ## O que você vai encontrar aqui
 
-Aqui vão ficar os textos longos, com tempo para aprofundar cada assunto. Sempre que possível, embasados em dados, fatos, pesquisas e livros. Às vezes, também em experiências pessoais que vivi e que acho que podem ser úteis para alguém.
+Aqui vão ficar os textos longos, com tempo para aprofundar cada assunto. Sempre que possível, embasados em dados, fatos, pesquisas e livros. Às vezes, também em experiências pessoais que vivi e que acho que podem ser úteis para alguém. Um deles trata do tempo nas redes sociais: [Menos feed, mais vida](https://leoreinaux.org/posts/menos-feed-mais-vida).
 
 Nas redes sociais, vou publicar versões mais curtas desses mesmos temas, incluindo vídeos de um ou dois minutos. Eles servem como porta de entrada: quem quiser ir além encontra aqui o texto completo.
 
@@ -70,7 +70,7 @@ No fim, a conta que fiz foi esta: o benefício que esses textos podem trazer par
 
 Este texto é só o começo. Não sei exatamente aonde ele vai levar, mas sei o que quero que você sinta ao terminar cada texto daqui: que pensou em algo novo, refletiu sobre algo que já fazia no automático, ou aprendeu algo que vale levar adiante.
 
-Se isso fizer sentido para você, assine a newsletter para receber os próximos textos por e-mail e me acompanhe nas redes sociais. Respostas, críticas e sugestões de temas são sempre bem-vindas.
+Se isso fizer sentido para você, assine a [newsletter](https://leoreinaux.org/newsletter) para receber os próximos textos por e-mail e me acompanhe nas redes sociais. Respostas, críticas e sugestões de temas são sempre bem-vindas.
 
 Conhecimentos e experiências, compartilhados de forma gratuita e aberta. É isso que você vai encontrar aqui.
 
