@@ -60,7 +60,7 @@ Todo o software é open source; os serviços externos (CDN, envio de e-mail, rep
 
 **Workers em vez de Pages.** A própria Cloudflare orienta novos projetos a usar Workers com static assets, onde chegam os recursos novos. Para um site estático o custo é o mesmo: zero.
 
-**Um script só para os MP3.** Os static assets dos Workers ignoram pedidos de trecho (`Range`) e sempre devolvem o arquivo inteiro, sem o `Content-Length`. O Safari e o iPhone precisam da resposta 206 para tocar e avançar o áudio, e o Apple Podcasts exige servidor com suporte a `Range`. Por isso, só os endereços `/_astro/*.mp3` passam por um Worker (`worker/index.ts`, via `run_worker_first` no `wrangler.jsonc`). Ele busca o arquivo nos assets e devolve o trecho pedido, com o tamanho total lido de `/audios.json`, uma lista gerada no build. O resto do site continua saindo direto dos static assets. O plano grátis cobre 100 mil execuções por dia, e só os MP3 contam.
+**Um script para o www e para os MP3.** Os static assets dos Workers ignoram pedidos de trecho (`Range`) e sempre devolvem o arquivo inteiro, sem o `Content-Length`. O Safari e o iPhone precisam da resposta 206 para tocar e avançar o áudio, e o Apple Podcasts exige servidor com suporte a `Range`. O Worker (`worker/index.ts`) busca o MP3 nos assets e devolve o trecho pedido, com o tamanho total lido de `/audios.json`, uma lista gerada no build. Ele também responde 301 de `www.leoreinaux.org` para o apex, sem entregar a página: o `public/_redirects` não filtra por domínio, então o redirect do host só cabe no script. Por isso o `run_worker_first` é `true` e todo pedido passa pelo Worker. No apex, o que não é MP3 volta intacto dos static assets (redirects, HTML e cabeçalhos). O plano grátis cobre 100 mil execuções por dia; com o script na frente, visitas da página também contam, não só os plays de áudio.
 
 **SES em vez de um plano gratuito.** Os planos grátis não cabem num disparo para 1 mil pessoas: o [Brevo envia 300 por dia](https://help.brevo.com/hc/en-us/articles/208580669) e põe a marca dele no e-mail; o Resend, 100 por dia. No SES, 1 mil inscritos × 4 posts por mês = 4 mil e-mails ≈ US$ 0,64. O antigo free tier do SES acabou para contas novas em julho de 2026.
 
@@ -103,7 +103,8 @@ O frontmatter de cada post é validado no build; um campo obrigatório ausente q
 
 | Campo | Obrigatório | Uso |
 | --- | --- | --- |
-| `title` | Sim | Título da página, do e-mail e do card social |
+| `title` | Sim | Título visível (h1), do e-mail e do card social |
+| `seoTitle` | Não | Título do elemento `<title>`, quando deve diferir do `title`. Open Graph e Twitter continuam com `title` |
 | `description` | Sim | Meta description, até 160 caracteres |
 | `summary` | Sim | Resumo de 3 a 5 frases no topo do post; vira o corpo do e-mail |
 | `pubDate` / `updatedDate` | Sim / Não | Datas visíveis na página e no JSON-LD |
@@ -124,8 +125,9 @@ Os três se apoiam na mesma base: HTML estático e semântico, rápido, com auto
 
 - URLs curtas em português, sem data: `/posts/tecnologia-brasileira`, `/tutoriais/<slug>`
 - `<html lang="pt-BR">`, `<link rel="canonical">` em todas as páginas e título único por página
-- Sitemap gerado no build (`@astrojs/sitemap`) e feed RSS completo (`@astrojs/rss`)
-- Open Graph e cards sociais: nos posts, a própria capa, recortada no build em um JPEG de 1200×630 (o mesmo que aparece no WhatsApp, LinkedIn e X). As páginas que não são posts usam um card padrão em PNG, com a descrição do site sobre o fundo, desenhado pelo [Satori](https://github.com/vercel/satori) e convertido pelo [resvg-js](https://github.com/thx/resvg-js) (ambos MPL-2.0), com a Source Sans 3 em woff estático (o Satori não lê woff2)
+- Sitemap gerado no build (`@astrojs/sitemap`) e feed RSS completo (`@astrojs/rss`). Cada post e tutorial leva `lastmod` com `updatedDate` ou, se não houver, `pubDate`; as outras páginas não levam `lastmod`. `/sitemap.xml` responde 301 para `/sitemap-index.xml`
+- O host canônico é o apex (`https://leoreinaux.org`). `www.leoreinaux.org` é outro custom domain do mesmo Worker e responde 301 para o apex, sem servir o HTML. Caminho com barra no fim (exceto a home) também responde 301, pelo `public/_redirects`, no lugar do 307 do `html_handling`. O endereço `.html` continua em 307
+- Open Graph e cards do Twitter (`twitter:title`, `twitter:description`, `twitter:image` e `twitter:image:alt`, com `summary_large_image`): nos posts, a própria capa, recortada no build em um JPEG de 1200×630 (o mesmo que aparece no WhatsApp, LinkedIn e X). As páginas que não são posts usam um card padrão em PNG, com a descrição do site sobre o fundo, desenhado pelo [Satori](https://github.com/vercel/satori) e convertido pelo [resvg-js](https://github.com/thx/resvg-js) (ambos MPL-2.0), com a Source Sans 3 em woff estático (o Satori não lê woff2)
 - Ping via IndexNow a cada deploy, para Bing e outros buscadores indexarem em minutos (`scripts/indexnow.ts`): só os posts e tutoriais publicados ou retirados desde o deploy anterior, mais a página que os lista (a home ou `/tutoriais`). A chave é pública, fica no `site.config.ts` e é servida em `/indexnow.txt`
 - Cadastro no Google Search Console e no Bing Webmaster Tools; o índice do Bing alimenta respostas de vários assistentes
 
@@ -135,6 +137,7 @@ Os três se apoiam na mesma base: HTML estático e semântico, rápido, com auto
 | --- | --- | --- |
 | `Person` | Página Sobre (dentro de um `ProfilePage`), home e como autor de cada post | Nome, cargo, foto, `sameAs` com LinkedIn e Instagram |
 | `WebSite` | Home | Nome, URL, busca interna (`SearchAction` para `/busca?q=`) |
+| `CollectionPage` | `/tutoriais` e `/newsletter` | Nome, descrição e, nos tutoriais, a lista visível (`ItemList`). A newsletter não enumera textos, então não leva `ItemList` |
 | `BlogPosting` | Cada post | Título, resumo, autor, `datePublished`, `dateModified`, imagem, `license` (CC BY 4.0) |
 | `VideoObject` | Posts com vídeo | Nome, duração, miniatura, `uploadDate`, `embedUrl`, `transcript` |
 | `AudioObject` | Posts e tutoriais com áudio | Nome, duração, `contentUrl`, formato, tamanho, licença |

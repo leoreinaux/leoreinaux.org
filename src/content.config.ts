@@ -18,6 +18,8 @@ const pastas = (colecao: string) =>
 const schemaDoPost = ({ image }: SchemaContext) =>
   z.strictObject({
     title: z.string().min(1),
+    /** Título do <title> quando deve diferir do h1, do Open Graph e do Twitter. */
+    seoTitle: z.string().trim().min(1).optional(),
     description: z.string().min(1).max(160),
     summary: z.string().min(1),
     pubDate: z.coerce.date(),

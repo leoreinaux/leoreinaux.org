@@ -10,8 +10,10 @@ import { serializeJsonLd, type JsonLdNode } from '../lib/jsonld';
 import { NOVA_ABA_ID } from '../lib/links';
 
 interface Props {
-  /** Título da página; o nome do site é acrescentado, exceto na home. */
+  /** Título da página; o nome do site é acrescentado, exceto quando o título já é o nome do site. */
   title: string;
+  /** Título do elemento <title>, quando deve diferir do título visível e dos cards. O nome do site é acrescentado do mesmo jeito. */
+  seoTitle?: string;
   /** Meta description, até 160 caracteres. */
   description: string;
   /** Caminho canônico; por padrão, o da própria página. */
@@ -28,6 +30,7 @@ interface Props {
 
 const {
   title,
+  seoTitle,
   description,
   canonicalPath,
   ogImage = { path: '/og.png', type: 'image/png', alt: `${site.name}: ${site.description}` },
@@ -35,7 +38,8 @@ const {
   jsonLd,
   noindex = false,
 } = Astro.props;
-const fullTitle = title === site.name ? title : `${title} · ${site.name}`;
+const tituloDaAba = seoTitle ?? title;
+const fullTitle = tituloDaAba === site.name ? tituloDaAba : `${tituloDaAba} · ${site.name}`;
 const path = canonicalPath ?? Astro.url.pathname.replace(/(\/index)?\.html$/, '').replace(/(.)\/$/, '$1');
 const canonical = new URL(path, site.url).href;
 const ogImageUrl = new URL(ogImage.path, site.url).href;
@@ -78,6 +82,10 @@ const ogImageUrl = new URL(ogImage.path, site.url).href;
     <meta property="og:image:height" content={String(OG_HEIGHT)} />
     <meta property="og:image:alt" content={ogImage.alt} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogImage.alt} />
     <Analytics />
     {jsonLd && <script type="application/ld+json" is:inline set:html={serializeJsonLd(jsonLd)} />}
     <slot name="head" />

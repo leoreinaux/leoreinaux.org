@@ -1,5 +1,5 @@
-// Cloudflare Workers com static assets: o site é estático, e só os MP3 do áudio passam por um script
-// (worker/index.ts), que atende pedidos de trecho (Range), coisa que os static assets não fazem.
+// Cloudflare Workers com static assets. O script (worker/index.ts) roda em todo pedido:
+// 301 de www para o apex, e trechos (Range) dos MP3, coisa que os static assets não fazem.
 // Referência: https://developers.cloudflare.com/workers/static-assets/
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
@@ -9,15 +9,23 @@
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",
-    // Só os MP3 chamam o script; todo o resto sai direto dos static assets, sem custo de execução.
-    "run_worker_first": ["/_astro/*.mp3"],
-    // Serve /posts/slug a partir de dist/posts/slug.html e redireciona /posts/slug/ e /posts/slug.html.
+    // O script roda em todo pedido: redireciona www para o apex antes de qualquer conteúdo
+    // (o _redirects não sabe filtrar por domínio) e, no apex, só ele atende o Range dos MP3.
+    // O resto volta intacto dos static assets, com _redirects e html_handling.
+    "run_worker_first": true,
+    // Serve /posts/slug a partir de dist/posts/slug.html. A barra final e /sitemap.xml
+    // respondem 301 no Worker; public/_redirects repete a regra para quem chegar nos assets.
+    // /posts/slug.html continua 307, pelo html_handling.
     "html_handling": "auto-trailing-slash",
     // Endereços inexistentes recebem dist/404.html com status 404.
     "not_found_handling": "404-page"
   },
   // Domínio próprio: o deploy cria o registro DNS e o certificado na zona leoreinaux.org.
-  "routes": [{ "pattern": "leoreinaux.org", "custom_domain": true }],
+  // www também aponta para cá (hoje é NXDOMAIN). O Worker responde 301 para o apex e não serve a página.
+  "routes": [
+    { "pattern": "leoreinaux.org", "custom_domain": true },
+    { "pattern": "www.leoreinaux.org", "custom_domain": true }
+  ],
   // Desliga o endereço *.workers.dev para o site existir só no domínio canônico.
   "workers_dev": false,
   "preview_urls": false

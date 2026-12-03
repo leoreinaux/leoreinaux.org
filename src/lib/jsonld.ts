@@ -55,6 +55,47 @@ export function websiteNode(): JsonLdNode {
   };
 }
 
+/**
+ * Página que reúne uma coleção. Em /tutoriais, a lista visível vira ItemList.
+ * Em /newsletter a página não enumera os textos, então não há ItemList: o markup acompanha o que está na tela.
+ */
+export async function collectionPageNodes(pagina: {
+  path: string;
+  name: string;
+  description: string;
+  itens?: { name: string; url: string }[];
+}): Promise<JsonLdNode[]> {
+  const itens = pagina.itens ?? [];
+  return [
+    {
+      '@type': 'CollectionPage',
+      '@id': abs(`${pagina.path}#colecao`),
+      url: abs(pagina.path),
+      name: pagina.name,
+      description: pagina.description,
+      inLanguage: site.lang,
+      isPartOf: { '@id': ids.website },
+      author: { '@id': ids.person },
+      ...(itens.length > 0
+        ? {
+            mainEntity: {
+              '@type': 'ItemList',
+              numberOfItems: itens.length,
+              itemListElement: itens.map((item, indice) => ({
+                '@type': 'ListItem',
+                position: indice + 1,
+                name: item.name,
+                url: abs(item.url),
+              })),
+            },
+          }
+        : {}),
+    },
+    await personNode(),
+    websiteNode(),
+  ];
+}
+
 /** Página Sobre: um ProfilePage cuja entidade principal é o autor. */
 export async function profilePageNodes(): Promise<JsonLdNode[]> {
   return [

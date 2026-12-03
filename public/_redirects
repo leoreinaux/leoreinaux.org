@@ -1,0 +1,8 @@
+# Redirecionamentos dos static assets. O código vai explícito: o padrão seria 302.
+# Regras estáticas antes das dinâmicas. Redirect por domínio não existe aqui (www → apex é o Worker).
+# A barra final responde 301 antes do html_handling, que usaria 307. O endereço .html continua 307.
+# Pedidos canônicos de /_astro/*.mp3 não casam com estas regras; o Worker atende o Range deles.
+
+/sitemap.xml /sitemap-index.xml 301
+/sitemap.xml/ /sitemap-index.xml 301
+/*/ /:splat 301

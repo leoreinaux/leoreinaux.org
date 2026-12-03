@@ -82,7 +82,7 @@ Os posts com áudio também saem no feed de podcast, em `/podcast.xml`, com a ca
 1. Faça o fork do repositório e clone o seu.
 2. Edite [`site.config.ts`](site.config.ts) com o seu nome, URL, bio, redes sociais e URL da newsletter.
 3. Apague os posts de `src/content/posts/` e crie os seus, seguindo o post de exemplo.
-4. Troque `name` e o domínio em `routes` no [`wrangler.jsonc`](wrangler.jsonc).
+4. Troque `name` e os domínios em `routes` no [`wrangler.jsonc`](wrangler.jsonc). São duas rotas de custom domain: o apex e o `www`, que o Worker redireciona para o apex.
 5. Crie os secrets `CLOUDFLARE_API_TOKEN` e `CLOUDFLARE_ACCOUNT_ID` no seu repositório (Settings › Secrets and variables › Actions). O próximo push na `main` publica o site.
 
 Se os seus textos não forem seus para licenciar em CC BY 4.0, ajuste também o `LICENSE-CONTENT` e o campo `contentLicense` do `site.config.ts`.
