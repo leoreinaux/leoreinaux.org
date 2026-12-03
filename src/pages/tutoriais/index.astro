@@ -1,12 +1,23 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ListaPosts from '../../components/ListaPosts.astro';
-import { getPublishedTutoriais } from '../../lib/posts';
+import { collectionPageNodes } from '../../lib/jsonld';
+import { getPublishedTutoriais, postUrl } from '../../lib/posts';
 
 const tutoriais = await getPublishedTutoriais();
+const description = 'Tutoriais passo a passo, com explicações simples, para você resolver as coisas na prática.';
 ---
 
-<BaseLayout title="Tutoriais" description="Tutoriais passo a passo, com explicações simples, para você resolver as coisas na prática.">
+<BaseLayout
+  title="Tutoriais"
+  description={description}
+  jsonLd={await collectionPageNodes({
+    path: '/tutoriais',
+    name: 'Tutoriais',
+    description,
+    itens: tutoriais.map((tutorial) => ({ name: tutorial.data.title, url: postUrl(tutorial) })),
+  })}
+>
   <div class="coluna tutoriais">
     <h1>Tutoriais</h1>
     <p>Tutoriais passo a passo, com explicações simples, para você resolver as coisas na prática.</p>

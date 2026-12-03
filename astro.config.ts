@@ -4,8 +4,12 @@ import pagefindIndex from './src/integrations/pagefind';
 import cspScriptsInline from './src/integrations/csp';
 import { site } from './site.config';
 import { satteri } from '@astrojs/markdown-satteri';
+import { lastmodDosTextos } from './src/lib/lastmod';
 import { linksExternos } from './src/lib/links';
 import { tabelasRolaveis } from './src/lib/tabelas';
+
+// updatedDate de cada texto, ou pubDate. O serialize abaixo grava isso no lastmod.
+const lastmod = await lastmodDosTextos(site.url);
 
 // Subconjunto latino: cobre todo o português (inclui ã, õ, ç e acentos).
 const latin = [
@@ -43,6 +47,11 @@ export default defineConfig({
     // Gera sitemap-index.xml e sitemap-0.xml no build; a 404 e a busca ficam de fora.
     sitemap({
       filter: (page) => !/\/(404|busca)$/.test(page),
+      serialize(item) {
+        const data = lastmod.get(item.url);
+        if (data) item.lastmod = data.toISOString();
+        return item;
+      },
     }),
     cspScriptsInline(),
     pagefindIndex(),

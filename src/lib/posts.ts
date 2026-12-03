@@ -35,6 +35,26 @@ export function postUrl(post: Post): string {
   return `/${post.collection}/${post.id}`;
 }
 
+/** Quantos temas em comum dois textos têm. */
+function temasEmComum(a: Post, b: Post): number {
+  const temas = new Set(a.data.tags ?? []);
+  return (b.data.tags ?? []).filter((tag) => temas.has(tag)).length;
+}
+
+/**
+ * Outros textos para linkar no fim da página. Primeiro os que compartilham temas;
+ * se nenhum compartilha, os mais novos, para a página não ficar sem link interno.
+ */
+export function textosRelacionados(atual: Post, todos: Post[], limite = 3): Post[] {
+  const outros = todos.filter((texto) => texto.collection !== atual.collection || texto.id !== atual.id);
+  const comTema = outros.filter((texto) => temasEmComum(atual, texto) > 0);
+  const lista = (comTema.length > 0 ? comTema : outros).slice();
+  lista.sort(
+    (a, b) => temasEmComum(atual, b) - temasEmComum(atual, a) || b.data.pubDate.getTime() - a.data.pubDate.getTime(),
+  );
+  return lista.slice(0, limite);
+}
+
 export function formatDate(date: Date, locale: string): string {
   return new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' }).format(date);
 }

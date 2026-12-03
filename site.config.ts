@@ -101,13 +101,14 @@ export interface SiteConfig {
 export const site: SiteConfig = {
   name: 'Leandro Reinaux',
   url: 'https://leoreinaux.org',
-  description: 'Textos longos e aprofundados, em português, escritos por Leandro Reinaux.',
+  description:
+    'Textos longos de Leandro Reinaux sobre tecnologia, privacidade, redes sociais e o efeito das telas, com dados, pesquisas e experiências pessoais.',
   lang: 'pt-BR',
   locale: 'pt-BR',
   author: {
     name: 'Leandro Reinaux',
-    jobTitle: 'Cofundador da Even3',
-    bio: 'Bacharel em ciência da computação e cofundador da Even3.',
+    jobTitle: 'CEO e cofundador da Even3',
+    bio: 'De Recife, bacharel em Ciência da Computação pela UFPE. Cofundador e CEO da Even3.',
     worksFor: { name: 'Even3', url: 'https://even3.com.br' },
     about: [
       'Acredito que conhecimento e experiências, quando compartilhados, agregam muito valor à vida das pessoas.',
