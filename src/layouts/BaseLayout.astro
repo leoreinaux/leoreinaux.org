@@ -5,7 +5,7 @@ import { site } from '../../site.config';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Analytics from '../components/Analytics.astro';
-import { OG_HEIGHT, OG_WIDTH } from '../lib/og';
+import { OG_HEIGHT, OG_SUBTITLE, OG_WIDTH, ogPadraoPath } from '../lib/og';
 import { serializeJsonLd, type JsonLdNode } from '../lib/jsonld';
 import { NOVA_ABA_ID } from '../lib/links';
 
@@ -33,7 +33,7 @@ const {
   seoTitle,
   description,
   canonicalPath,
-  ogImage = { path: '/og.png', type: 'image/png', alt: `${site.name}: ${site.description}` },
+  ogImage = { path: await ogPadraoPath(), type: 'image/png', alt: `${site.name}: ${OG_SUBTITLE}` },
   ogType = 'website',
   jsonLd,
   noindex = false,
@@ -54,22 +54,6 @@ const ogImageUrl = new URL(ogImage.path, site.url).href;
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={canonical} />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="alternate" type="application/rss+xml" title={site.name} href={new URL('/rss.xml', site.url).href} />
-    <link rel="alternate" type="application/rss+xml" title={`${site.name}: podcast`} href={new URL('/podcast.xml', site.url).href} />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="generator" content={Astro.generator} />
-    <!-- Pré-carrega só os estilos normais; os itálicos baixam quando usados. -->
-    <Font cssVariable="--font-body" preload={[{ style: 'normal' }]} />
-    <Font cssVariable="--font-heading" preload={[{ style: 'normal' }]} />
-    <script is:inline>
-      // Aplica o tema salvo antes da primeira pintura, para não piscar.
-      try {
-        const tema = localStorage.getItem('tema');
-        if (tema === 'light' || tema === 'dark') document.documentElement.dataset.theme = tema;
-      } catch {}
-    </script>
     <meta property="og:type" content={ogType} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:locale" content={site.lang.replace('-', '_')} />
@@ -86,6 +70,22 @@ const ogImageUrl = new URL(ogImage.path, site.url).href;
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImageUrl} />
     <meta name="twitter:image:alt" content={ogImage.alt} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={site.name} href={new URL('/rss.xml', site.url).href} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name}: podcast`} href={new URL('/podcast.xml', site.url).href} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <meta name="generator" content={Astro.generator} />
+    <!-- Pré-carrega só os estilos normais; os itálicos baixam quando usados. -->
+    <Font cssVariable="--font-body" preload={[{ style: 'normal' }]} />
+    <Font cssVariable="--font-heading" preload={[{ style: 'normal' }]} />
+    <script is:inline>
+      // Aplica o tema salvo antes da primeira pintura, para não piscar.
+      try {
+        const tema = localStorage.getItem('tema');
+        if (tema === 'light' || tema === 'dark') document.documentElement.dataset.theme = tema;
+      } catch {}
+    </script>
     <Analytics />
     {jsonLd && <script type="application/ld+json" is:inline set:html={serializeJsonLd(jsonLd)} />}
     <slot name="head" />
