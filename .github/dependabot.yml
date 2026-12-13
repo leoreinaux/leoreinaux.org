@@ -36,6 +36,10 @@ updates:
     directory: /infra
     schedule:
       interval: weekly
+    # Mantém o PostgreSQL na série 18.x. A troca de versão principal exige migração dos dados.
+    ignore:
+      - dependency-name: postgres
+        update-types: ['version-update:semver-major']
 
   - package-ecosystem: docker
     directory: /infra/caddy
