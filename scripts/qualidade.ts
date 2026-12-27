@@ -57,6 +57,7 @@ const paginas: Pagina[] = [
   { caminho: '/privacidade' },
   { caminho: '/newsletter' },
   { caminho: '/tutoriais' },
+  { caminho: '/enchentes-no-recife' },
   { caminho: '/busca', semSeo: true },
   { caminho: '/pagina-que-nao-existe', semSeo: true, semLighthouse: true },
   ...posts.map((caminho) => ({ caminho, post: true })),

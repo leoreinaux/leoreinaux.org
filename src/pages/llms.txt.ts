@@ -29,6 +29,7 @@ export const GET: APIRoute = async () => {
       '',
       `- [Texto completo de todos os posts e tutoriais](${url('/llms-full.txt')}): os textos acima, inteiros, num só arquivo`,
       `- [Sobre](${url('/sobre')}): quem escreve e por que o site existe`,
+      `- [Enchentes no Recife](${url('/enchentes-no-recife')}): estudo técnico-conceitual com dados oficiais, mapa e carteira de obras`,
       `- [Feed RSS](${url('/rss.xml')}): posts e tutoriais com o texto completo`,
     ].join('\n'),
   ];

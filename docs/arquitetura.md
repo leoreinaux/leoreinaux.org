@@ -117,6 +117,8 @@ O frontmatter de cada post é validado no build; um campo obrigatório ausente q
 
 **Tutoriais.** Ficam numa coleção própria, em `src/content/tutoriais/<slug>/`, com a URL `/tutoriais/<slug>` e a listagem em `/tutoriais` (item "Tutoriais" no menu). Usam o mesmo frontmatter, o mesmo layout e os mesmos recursos dos posts (vídeo, transcrição, versão Markdown, busca, RSS, `llms.txt`, sitemap e IndexNow), com uma diferença: não têm o campo `newsletter`, porque tutorial nunca vira e-mail. Também não aparecem na lista "Textos" da home.
 
+**Estudo interativo.** A página `/enchentes-no-recife` (item "Estudo" no menu) publica o estudo técnico-conceitual sobre as enchentes no Recife. Os dados verificados ficam em `src/data/enchentes-recife.ts`; a malha municipal do IBGE, em `src/data/recife-malha.ts`; a lógica do simulador, dos filtros e da projeção do mapa, em `src/lib/enchentes.ts`. Custos oficiais e ordens de grandeza aparecem separados. O mapa é um SVG próprio, sem tiles nem chave de API. Sem JavaScript, o texto, as tabelas, o cenário inicial e a carteira completa continuam legíveis. Com JavaScript, entram o simulador de chuva e maré (indicador conceitual), a inspeção dos pontos no mapa e os filtros da carteira, com gráficos recalculados a partir do recorte.
+
 ## SEO, AEO e GEO
 
 Os três se apoiam na mesma base: HTML estático e semântico, rápido, com autor identificável e dados estruturados. Buscadores, motores de resposta e IAs generativas leem o mesmo HTML; o que muda é o quanto cada um depende de trechos citáveis e de metadados limpos.
@@ -191,7 +193,7 @@ A meta é WCAG 2.2 nível AA em todo o site e leitura confortável de textos lon
 | LCP (maior elemento visível) | < 2,0 s |
 | CLS (deslocamento de layout) | < 0,05 |
 | INP (resposta a interações) | < 200 ms |
-| JavaScript por página | < 30 KB; a busca carrega só quando aberta; o script do Umami (≈ 2 KB, com `defer`) entra em todas as páginas |
+| JavaScript por página | < 30 KB; a busca carrega só quando aberta; o script do Umami (≈ 2 KB, com `defer`) entra em todas as páginas; o estudo `/enchentes-no-recife` carrega só o script do simulador, do mapa e dos filtros |
 | Peso total de um post sem vídeo | < 300 KB (o áudio, com `preload="none"`, só baixa no play e fica fora da conta) |
 
 Imagens passam pelo `astro:assets` (AVIF/WebP, tamanhos responsivos, largura e altura fixas). O workflow de qualidade (`scripts/qualidade.ts`) roda o axe-core e o Lighthouse, ambos open source, e bloqueia o deploy se alguma meta cair. O axe-core testa cada página nos temas claro e escuro, no celular e no desktop; o Lighthouse mede a mediana de três execuções no celular em 4G simulado, com o TBT no lugar do INP, que não se mede em laboratório. O Lighthouse é usado direto pela API Node em vez do Lighthouse CI, parado desde junho de 2025 na versão 12 do Lighthouse e com dependências vulneráveis. O build do teste inclui os rascunhos, para que a página de post seja testada desde o início.
