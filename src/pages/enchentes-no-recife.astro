@@ -1,0 +1,1033 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Compartilhar from '../components/Compartilhar.astro';
+import NewsletterForm from '../components/NewsletterForm.astro';
+import { site } from '../../site.config';
+import { externo } from '../lib/links';
+import { formatDate } from '../lib/posts';
+import { personNode, websiteNode } from '../lib/jsonld';
+import {
+  BACIAS,
+  BARRAGENS_CAPIBARIBE,
+  CATEGORIAS_PONTO,
+  CHUVAS,
+  FONTES,
+  HORIZONTES,
+  MARES,
+  NIVEIS_MARE_2026,
+  PONTOS_MAPA,
+  PORTFOLIO,
+  REFERENCIAS_INTERNACIONAIS,
+  TABELA_BACIAS,
+  TIPOS,
+} from '../data/enchentes-recife';
+import {
+  barrasPorBacia,
+  calcularCenario,
+  capacidadeBarragens,
+  composicaoPorHorizonte,
+  formatBRLMi,
+  projetarMapa,
+  resumoPortfolio,
+  totalOficialPortfolio,
+} from '../lib/enchentes';
+
+const publicadoEm = new Date('2026-12-27');
+const titulo = 'Enchentes no Recife: estudo técnico-conceitual';
+const description =
+  'Por que o Recife alaga e quais obras oficiais e conceituais entram em cada bacia, com mapa, simulador de chuva e maré e as fontes públicas.';
+const url = new URL('/enchentes-no-recife', site.url).href;
+const mapa = projetarMapa();
+const pontoInicial = PONTOS_MAPA[0]!;
+const cenarioInicial = calcularCenario('forte', 'sizigia', false);
+const resumoInicial = resumoPortfolio(PORTFOLIO);
+const barrasIniciais = barrasPorBacia(PORTFOLIO);
+const horizontesIniciais = composicaoPorHorizonte(PORTFOLIO);
+const maxBarra = Math.max(...barrasIniciais.map((b) => b.value), 1);
+const maxHorizonte = Math.max(...horizontesIniciais.map((h) => h.total), 1);
+const maiorBarragem = Math.max(...BARRAGENS_CAPIBARIBE.map((b) => b.value));
+const maiorMare = Math.max(...NIVEIS_MARE_2026.map((n) => n.value));
+const posicao = Object.fromEntries(mapa.pontos.map((p) => [p.id, p]));
+
+const jsonLd = [
+  {
+    '@type': 'Article',
+    '@id': `${url}#estudo`,
+    headline: titulo,
+    description,
+    url,
+    mainEntityOfPage: url,
+    datePublished: '2026-12-27',
+    dateModified: '2026-12-27',
+    inLanguage: site.lang,
+    author: { '@id': new URL('/sobre#autor', site.url).href },
+    publisher: { '@id': new URL('/sobre#autor', site.url).href },
+    isPartOf: { '@id': new URL('/#site', site.url).href },
+    license: site.contentLicense.url,
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Início', item: new URL('/', site.url).href },
+      { '@type': 'ListItem', position: 2, name: titulo, item: url },
+    ],
+  },
+  await personNode(),
+  websiteNode(),
+];
+---
+
+<BaseLayout title={titulo} description={description} ogType="article" jsonLd={jsonLd}>
+  <Fragment slot="head">
+    <meta property="article:published_time" content={publicadoEm.toISOString()} />
+    <meta property="article:author" content={new URL('/sobre', site.url).href} />
+  </Fragment>
+
+  <article class="estudo" data-estudo data-pagefind-body>
+    <header class="estudo-cabecalho">
+      <p class="texto-secundario">Estudo técnico-conceitual</p>
+      <h1>{titulo}</h1>
+      <p class="post-datas texto-secundario">
+        Publicado em <time datetime="2026-12-27">{formatDate(publicadoEm, site.locale)}</time>
+        {' · '}Leandro Reinaux
+      </p>
+      <section class="resumo" aria-labelledby="resumo-titulo">
+        <h2 id="resumo-titulo" class="resumo-titulo">Resumo</h2>
+        <p>
+          O Recife alaga quando a chuva tropical cai numa planície baixa e a maré alta segura a água nos canais. Este texto
+          junta o que os planos oficiais já publicaram sobre as 5 bacias, as 4 barragens do Capibaribe e a régua de maré de
+          2026, e organiza uma carteira de obras por bacia e horizonte. Os custos oficiais ficam separados das ordens de
+          grandeza. O simulador e o mapa servem para explorar o mecanismo, sem substituir modelagem hidráulica.
+        </p>
+      </section>
+    </header>
+
+    <nav class="sumario" aria-labelledby="sumario-titulo">
+      <h2 id="sumario-titulo">Neste estudo</h2>
+      <ol>
+        <li><a href="#visao-geral">Visão geral</a></li>
+        <li><a href="#diagnostico">Por que o Recife alaga</a></li>
+        <li><a href="#simulador">Simulador de chuva e maré</a></li>
+        <li><a href="#mapa">Mapa de pontos e intervenções</a></li>
+        <li><a href="#portfolio">Carteira de obras</a></li>
+        <li><a href="#referencias">Referências internacionais</a></li>
+        <li><a href="#limites">Limites do estudo</a></li>
+        <li><a href="#fontes">Fontes verificadas</a></li>
+      </ol>
+    </nav>
+
+    <section id="visao-geral" aria-labelledby="visao-geral-titulo">
+      <h2 id="visao-geral-titulo">Visão geral</h2>
+      <p>
+        Os alagamentos crônicos do Recife juntam chuva tropical intensa, planície flúvio-marinha baixa e o barramento do
+        escoamento pela maré alta. Esse quadro pede camadas complementares de engenharia, com retenção, controle de refluxo
+        e espaço temporário para a água.
+      </p>
+      <ul class="metricas">
+        <li>
+          <strong>5 bacias</strong>
+          <span>Divisão oficial do PMDR</span>
+          <span class="texto-secundario">15 sub-bacias e 99 canais cadastrados</span>
+        </li>
+        <li>
+          <strong>2,59 m</strong>
+          <span>Maior preamar prevista (2026)</span>
+          <span class="texto-secundario">Marinha/DHN, Porto do Recife</span>
+        </li>
+        <li>
+          <strong>2.156 mm</strong>
+          <span>Chuva média anual</span>
+          <span class="texto-secundario">INMET Recife/Curado (1991–2020)</span>
+        </li>
+        <li>
+          <strong>{formatBRLMi(totalOficialPortfolio())}</strong>
+          <span>Obras oficiais mapeadas na carteira</span>
+          <span class="texto-secundario">Recorte ProMorar/BID + Novo PAC Tejipió</span>
+        </li>
+      </ul>
+      <aside class="destaque">
+        <p>
+          <strong>Tese central.</strong> As quatro barragens a montante no Capibaribe (Carpina, Jucazinho, Tapacurá e Goitá)
+          amortecem cheias vindas do interior. A chuva que cai dentro da cidade impermeabilizada segue outro caminho. Na
+          planície costeira, drenar por gravidade falha durante a maré alta. A resposta técnica combina reter água a
+          montante, impedir o refluxo da maré e dar espaço temporário aos rios e canais.
+        </p>
+      </aside>
+    </section>
+
+    <section id="diagnostico" aria-labelledby="diagnostico-titulo">
+      <h2 id="diagnostico-titulo">Por que o Recife alaga</h2>
+      <p class="texto-secundario">
+        Capacidades de reservação segundo PERH-PE/APAC e régua de maré prevista para 2026 pela Marinha do Brasil (DHN).
+      </p>
+      <div class="duas-colunas">
+        <div>
+          <h3>Barragens a montante do Capibaribe</h3>
+          <ul class="barras">
+            {
+              BARRAGENS_CAPIBARIBE.map((b) => (
+                <li>
+                  <span class="barra-rotulo">{b.label}</span>
+                  <span class="barra-trilho" aria-hidden="true">
+                    <span class="barra-preenchimento" style={`inline-size:${((b.value / maiorBarragem) * 100).toFixed(1)}%`} />
+                  </span>
+                  <span class="barra-valor">{b.display}</span>
+                  <span class="barra-meta texto-secundario">{b.meta}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p>
+            Somam {capacidadeBarragens().toFixed(1).replace('.', ',')} milhões de m³ de capacidade de referência. Protegem
+            contra grandes cheias fluviais como a de 1975 e deixam sem controle a chuva urbana a jusante e as bacias
+            inteiramente urbanas do Tejipió, Jiquiá e Beberibe.
+          </p>
+        </div>
+        <div>
+          <h3>Régua de maré no Porto do Recife (2026)</h3>
+          <ul class="barras">
+            {
+              NIVEIS_MARE_2026.map((n) => (
+                <li>
+                  <span class="barra-rotulo">{n.label}</span>
+                  <span class="barra-trilho" aria-hidden="true">
+                    <span class="barra-preenchimento" style={`inline-size:${((n.value / maiorMare) * 100).toFixed(1)}%`} />
+                  </span>
+                  <span class="barra-valor">{n.display}</span>
+                </li>
+              ))
+            }
+          </ul>
+          <p>
+            Com amplitude média de 1,58 m e preamares de sizígia na faixa de 2,3 m a 2,6 m, o nível do estuário iguala ou
+            supera a cota de saída de galerias em bairros baixos. Nesses dias, o alagamento aparece até sem chuva.
+          </p>
+        </div>
+      </div>
+
+      <div class="tabela" tabindex="0" role="region" aria-label="Bacias do PMDR, eixos críticos e cobertura oficial">
+        <table>
+          <caption>As 5 bacias oficiais do PMDR e o que já existe em cada uma</caption>
+          <thead>
+            <tr>
+              <th scope="col">Bacia (PMDR)</th>
+              <th scope="col">Eixos críticos recorrentes</th>
+              <th scope="col">Influência da maré</th>
+              <th scope="col">Cobertura oficial atual</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              TABELA_BACIAS.map((linha) => (
+                <tr>
+                  <th scope="row">{linha[0]}</th>
+                  <td>{linha[1]}</td>
+                  <td>{linha[2]}</td>
+                  <td>{linha[3]}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="simulador" aria-labelledby="simulador-titulo">
+      <h2 id="simulador-titulo">Simulador de chuva e maré</h2>
+      <p class="aviso" role="note">
+        Indicador ilustrativo e conceitual. Serve para explorar o mecanismo de barramento hidráulico. Não substitui
+        modelagem oficial HEC-RAS ou SWMM, nem prevê alagamento numa rua específica.
+      </p>
+      <form id="simulador-form" class="painel">
+        <fieldset>
+          <legend>Chuva em 24 horas</legend>
+          <div class="opcoes-linha">
+            {
+              CHUVAS.map((c) => (
+                <label class="escolha">
+                  <input type="radio" name="chuva" value={c.id} checked={c.id === 'forte'} />
+                  {c.label}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Maré no Porto do Recife</legend>
+          <div class="opcoes-linha">
+            {
+              MARES.map((m) => (
+                <label class="escolha">
+                  <input type="radio" name="mare" value={m.id} checked={m.id === 'sizigia'} />
+                  {m.label}
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+        <label class="escolha">
+          <input type="checkbox" id="simulador-plano" />
+          Simular com o plano integrado implantado
+        </label>
+      </form>
+      <dl class="propriedades" aria-live="polite">
+        <div>
+          <dt>Estado conceitual</dt>
+          <dd><span id="cenario-status" class="estado" data-tom={cenarioInicial.tom}>{cenarioInicial.statusLabel}</span></dd>
+        </div>
+        <div>
+          <dt>Cenário selecionado</dt>
+          <dd id="cenario-combinacao">{cenarioInicial.chuvaTexto} combinada com maré de {cenarioInicial.mareTexto}</dd>
+        </div>
+        <div>
+          <dt>Eficiência do escoamento por gravidade</dt>
+          <dd id="cenario-drenagem">{cenarioInicial.drenagemGravidade}</dd>
+        </div>
+        <div>
+          <dt>Comportamento esperado na planície</dt>
+          <dd id="cenario-resumo">{cenarioInicial.resumo}</dd>
+        </div>
+        <div>
+          <dt>Camada de engenharia decisiva</dt>
+          <dd id="cenario-resposta">{cenarioInicial.camadaResposta}</dd>
+        </div>
+      </dl>
+      <noscript>
+        <p>Sem JavaScript, o simulador mostra o cenário inicial: chuva forte de 80 mm em 24h com a maior preamar de 2026.</p>
+      </noscript>
+    </section>
+
+    <section id="mapa" aria-labelledby="mapa-titulo">
+      <h2 id="mapa-titulo">Mapa de pontos críticos e intervenções</h2>
+      <p>
+        Toque em um marcador, ou escolha o ponto na lista, para ver a bacia, a situação verificada e a frente de obra
+        correspondente. O desenho usa a malha municipal do IBGE e as coordenadas do estudo. Não depende de chave privada
+        nem de mapa de terceiros.
+      </p>
+      <div class="opcoes-linha" role="group" aria-label="Filtrar pontos do mapa">
+        <button type="button" class="filtro-mapa" data-mapa-cat="Todos" aria-pressed="true">Todos ({PONTOS_MAPA.length})</button>
+        {
+          CATEGORIAS_PONTO.map((cat) => (
+            <button type="button" class="filtro-mapa" data-mapa-cat={cat} aria-pressed="false">
+              {cat === 'Ponto crítico' ? 'Pontos críticos' : cat === 'Obra oficial em curso' ? 'Obras oficiais' : 'Propostas do plano'}
+              {' '}({PONTOS_MAPA.filter((p) => p.category === cat).length})
+            </button>
+          ))
+        }
+      </div>
+      <div class="mapa-caixa">
+        <svg class="mapa-svg" viewBox={`0 0 ${mapa.largura} ${mapa.altura}`} role="img" aria-labelledby="mapa-svg-titulo mapa-svg-desc">
+          <title id="mapa-svg-titulo">Mapa esquemático do Recife com os 12 pontos do estudo</title>
+          <desc id="mapa-svg-desc">
+            Contorno do município do Recife, com Olinda, Paulista, Camaragibe e Jaboatão dos Guararapes ao redor. Os
+            marcadores coincidem com a lista abaixo.
+          </desc>
+          {mapa.vizinhos.map((v) => <path class="mapa-vizinho" d={v.d} />)}
+          <path class="mapa-recife" d={mapa.recife} />
+        </svg>
+        {
+          PONTOS_MAPA.map((p) => {
+            const pos = posicao[p.id]!;
+            return (
+              <button
+                type="button"
+                class="marcador"
+                data-ponto={p.id}
+                data-cat={p.category}
+                aria-pressed={p.id === pontoInicial.id ? 'true' : 'false'}
+                aria-label={`${p.label}, ${p.category}, bacia ${p.bacia}`}
+                style={`left:${((pos.x / mapa.largura) * 100).toFixed(2)}%;top:${((pos.y / mapa.altura) * 100).toFixed(2)}%`}
+              >
+                <span class="marcador-ponto" aria-hidden="true" />
+              </button>
+            );
+          })
+        }
+      </div>
+      <p class="legenda-mapa texto-secundario">
+        Círculo: ponto crítico. Quadrado: obra oficial em curso. Losango: proposta do plano. Oceano a leste. Malha: IBGE.
+      </p>
+      <dl class="propriedades" id="ponto-detalhe-caixa">
+        <div>
+          <dt>Local selecionado</dt>
+          <dd id="ponto-nome">{pontoInicial.label}</dd>
+        </div>
+        <div>
+          <dt>Bacia hidrográfica</dt>
+          <dd id="ponto-bacia">{pontoInicial.bacia}</dd>
+        </div>
+        <div>
+          <dt>Categoria</dt>
+          <dd id="ponto-categoria">{pontoInicial.category}</dd>
+        </div>
+        <div>
+          <dt>O que o ponto mostra</dt>
+          <dd id="ponto-detalhe">{pontoInicial.detail}</dd>
+        </div>
+        <div>
+          <dt>Situação verificada</dt>
+          <dd id="ponto-situacao">{pontoInicial.situacao}</dd>
+        </div>
+        <div>
+          <dt>Intervenção associada</dt>
+          <dd id="ponto-intervencao">{pontoInicial.intervencao}</dd>
+        </div>
+      </dl>
+      <ol class="lista-pontos">
+        {
+          PONTOS_MAPA.map((p) => (
+            <li>
+              <button type="button" class="ponto-lista" data-ponto={p.id} data-cat={p.category} data-bacia={p.bacia} data-label={p.label} data-detail={p.detail} data-situacao={p.situacao} data-intervencao={p.intervencao}>
+                {p.label}
+              </button>
+              <span class="texto-secundario">
+                {p.bacia}, {p.category}. {p.detail}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      <noscript>
+        <div class="tabela" tabindex="0" role="region" aria-label="Lista completa dos pontos do mapa">
+          <table>
+            <caption>Os 12 pontos do estudo, para leitura sem JavaScript</caption>
+            <thead>
+              <tr>
+                <th scope="col">Local</th>
+                <th scope="col">Bacia</th>
+                <th scope="col">Categoria</th>
+                <th scope="col">Situação</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                PONTOS_MAPA.map((p) => (
+                  <tr>
+                    <th scope="row">{p.label}</th>
+                    <td>{p.bacia}</td>
+                    <td>{p.category}</td>
+                    <td>{p.situacao}</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
+        </div>
+      </noscript>
+    </section>
+
+    <section id="portfolio" aria-labelledby="portfolio-titulo">
+      <h2 id="portfolio-titulo">Carteira de obras</h2>
+      <p>
+        Valores oficiais publicados aparecem separados das ordens de grandeza conceituais estimadas. Os gráficos abaixo
+        acompanham o recorte filtrado.
+      </p>
+      <form id="portfolio-form" class="painel filtros">
+        <div>
+          <label class="rotulo" for="filtro-bacia">Bacia</label>
+          <select class="campo-texto" id="filtro-bacia">
+            <option>Todas</option>
+            {BACIAS.map((b) => <option>{b}</option>)}
+          </select>
+        </div>
+        <div>
+          <label class="rotulo" for="filtro-horizonte">Horizonte</label>
+          <select class="campo-texto" id="filtro-horizonte">
+            <option>Todos</option>
+            {HORIZONTES.map((h) => <option>{h}</option>)}
+          </select>
+        </div>
+        <div>
+          <label class="rotulo" for="filtro-tipo">Tipo</label>
+          <select class="campo-texto" id="filtro-tipo">
+            <option>Todos</option>
+            {TIPOS.map((t) => <option>{t}</option>)}
+          </select>
+        </div>
+        <label class="escolha">
+          <input type="checkbox" id="filtro-oficiais" />
+          Apenas custos oficiais publicados
+        </label>
+        <button class="botao" type="button" id="limpar-filtros">Limpar filtros</button>
+      </form>
+      <p id="portfolio-status" class="texto-secundario" role="status">{PORTFOLIO.length} frentes neste recorte.</p>
+      <dl class="propriedades">
+        <div>
+          <dt>Frentes exibidas</dt>
+          <dd id="resumo-qtd">{resumoInicial.qtd} de {PORTFOLIO.length}</dd>
+        </div>
+        <div>
+          <dt>Parcela oficial publicada</dt>
+          <dd id="resumo-oficial">{formatBRLMi(resumoInicial.oficial)}</dd>
+        </div>
+        <div>
+          <dt>Parcela estimada (ordem de grandeza)</dt>
+          <dd id="resumo-estimado">{formatBRLMi(resumoInicial.estimado)}</dd>
+        </div>
+        <div>
+          <dt>Soma do recorte filtrado</dt>
+          <dd id="resumo-total">{formatBRLMi(resumoInicial.total)}</dd>
+        </div>
+      </dl>
+      <p id="portfolio-vazio" hidden>Nenhuma frente nesse recorte. Combine outros filtros ou use Limpar filtros para ver toda a carteira.</p>
+      <div class="tabela" id="portfolio-tabela" tabindex="0" role="region" aria-label="Carteira de obras filtrável">
+        <table>
+          <caption>Intervenções por bacia, horizonte, tipo e origem do custo</caption>
+          <thead>
+            <tr>
+              <th scope="col">Intervenção</th>
+              <th scope="col">Bacia</th>
+              <th scope="col">Horizonte</th>
+              <th scope="col">Tipo</th>
+              <th scope="col">Custo e origem</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              PORTFOLIO.map((o) => (
+                <tr data-obra={o.id} data-bacia={o.bacia} data-horizonte={o.horizonte} data-tipo={o.tipo} data-origem={o.origem} data-custo={String(o.custoMi)}>
+                  <th scope="row">
+                    {o.nome}
+                    <span class="obra-nota texto-secundario">{o.notaCusto}. {o.impacto}</span>
+                  </th>
+                  <td>{o.bacia}</td>
+                  <td>{o.horizonte}</td>
+                  <td>{o.tipo}</td>
+                  <td>
+                    {formatBRLMi(o.custoMi)}
+                    <span class="obra-nota">{o.origem}</span>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <div class="duas-colunas">
+        <div>
+          <h3>Investimento do recorte por bacia</h3>
+          <ul class="barras" id="grafico-bacias">
+            {
+              barrasIniciais.map((barra) => (
+                <li>
+                  <span class="barra-rotulo">{barra.label}</span>
+                  <span class="barra-trilho" aria-hidden="true">
+                    <span class="barra-preenchimento" style={`inline-size:${((barra.value / maxBarra) * 100).toFixed(1)}%`} />
+                  </span>
+                  <span class="barra-valor">{barra.display}</span>
+                  <span class="barra-meta texto-secundario">{barra.meta}</span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <div>
+          <h3>Composição por horizonte</h3>
+          <p class="texto-secundario">Faixa cheia: oficial publicado. Faixa clara: ordem de grandeza estimada.</p>
+          <ul class="barras" id="grafico-horizontes">
+            {
+              horizontesIniciais.map((faixa) => (
+                <li>
+                  <span class="barra-rotulo">{faixa.label}</span>
+                  <span class="barra-trilho empilhada" aria-hidden="true">
+                    <span class="barra-oficial" style={`inline-size:${((faixa.oficial / maxHorizonte) * 100).toFixed(1)}%`} />
+                    <span class="barra-estimada" style={`inline-size:${((faixa.estimado / maxHorizonte) * 100).toFixed(1)}%`} />
+                  </span>
+                  <span class="barra-valor">{faixa.display}</span>
+                  <span class="barra-meta texto-secundario">
+                    oficial {formatBRLMi(faixa.oficial)}, estimado {formatBRLMi(faixa.estimado)}
+                  </span>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+      </div>
+      <noscript>
+        <p>Sem JavaScript, a carteira aparece inteira, com os totais e os gráficos do conjunto completo.</p>
+      </noscript>
+    </section>
+
+    <section id="referencias" aria-labelledby="referencias-titulo">
+      <h2 id="referencias-titulo">Referências internacionais verificadas</h2>
+      <div class="tabela" tabindex="0" role="region" aria-label="Referências internacionais">
+        <table>
+          <caption>Programas usados como referência técnica, com a escala publicada em cada fonte</caption>
+          <thead>
+            <tr>
+              <th scope="col">Programa</th>
+              <th scope="col">Período</th>
+              <th scope="col">Escala oficial</th>
+              <th scope="col">Princípio técnico</th>
+              <th scope="col">Aplicação no Recife</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              REFERENCIAS_INTERNACIONAIS.map((linha) => (
+                <tr>
+                  <th scope="row">{linha[0]}</th>
+                  <td>{linha[1]}</td>
+                  <td>{linha[2]}</td>
+                  <td>{linha[3]}</td>
+                  <td>{linha[4]}</td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="limites" aria-labelledby="limites-titulo">
+      <h2 id="limites-titulo">Limites do estudo e caminho para execução</h2>
+      <div class="duas-colunas">
+        <div>
+          <h3>O que este estudo conceitual consegue definir</h3>
+          <ul>
+            <li>Diagnóstico físico integrado das 5 bacias oficiais, das 4 barragens do Capibaribe e da régua de maré da Marinha.</li>
+            <li>Arquitetura em camadas: retenção a montante, parques alagáveis, válvulas anti-retorno, bombeamento e manutenção contínua.</li>
+            <li>Priorização inicial por bacia e horizonte, separando contratos oficiais publicados de estimativas conceituais.</li>
+            <li>Sequência lógica de fases para embasar debate público técnico.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>O que exige engenharia executiva em campo</h3>
+          <ul>
+            <li>Topografia LiDAR de alta precisão e cadastro completo em campo das galerias e conexões enterradas.</li>
+            <li>Modelagem hidráulica oficial (HEC-RAS e SWMM) acoplando séries locais de chuva intensa e maré astronômica e meteorológica.</li>
+            <li>Sondagens geotécnicas na planície flúvio-marinha (solos moles e lençol freático raso) para dimensionar fundações e reservatórios.</li>
+            <li>Estudos de desapropriação, reassentamento de margens, licenciamento ambiental e orçamento executivo SINAPI.</li>
+          </ul>
+        </div>
+      </div>
+      <ol class="passos">
+        <li>
+          <strong>Base cartográfica e cadastro hidráulico unificado.</strong>
+          Integrar LiDAR da planície, batimetria dos 99 canais e sensores telemétricos de nível e maré na Bacia do Pina.
+        </li>
+        <li>
+          <strong>Modelagem acoplada chuva e maré por sub-bacia.</strong>
+          Rodar simulações HEC-RAS/SWMM nas 15 sub-bacias do PMDR para calibrar volume exato de reservatórios, comportas e bombas.
+        </li>
+        <li>
+          <strong>Execução priorizada de retorno rápido (1–2 anos).</strong>
+          Concluir reservatórios da Imbiribeira e canais Mauricéia/Sanbra, instalar válvulas anti-retorno na Zona Sul e perenizar a dragagem.
+        </li>
+        <li>
+          <strong>Obras estruturantes e infraestrutura verde (3–10 anos).</strong>
+          Expandir parques alagáveis no Tejipió e Capibaribe, praças de água no Jiquiá, alargamento do Beberibe e bombeamento de pico.
+        </li>
+      </ol>
+    </section>
+
+    <section id="fontes" aria-labelledby="fontes-titulo">
+      <h2 id="fontes-titulo">Fontes verificadas</h2>
+      <ol class="fontes">
+        {
+          FONTES.map((fonte) => (
+            <li>
+              <a href={fonte.href} {...externo()}>
+                {fonte.title}
+              </a>
+              <span class="texto-secundario">
+                {fonte.site}, {fonte.date}
+              </span>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="texto-secundario">
+        Texto sob a licença <a href={site.contentLicense.url} {...externo('license')}>{site.contentLicense.name}</a>. Os
+        números oficiais permanecem os das fontes acima.
+      </p>
+    </section>
+
+    <Compartilhar url={url} title={titulo} />
+    <NewsletterForm />
+  </article>
+</BaseLayout>
+
+<script>
+  import '../scripts/enchentes';
+</script>
+
+<style>
+  .estudo {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: var(--space-5) var(--space-3) 0;
+  }
+
+  .estudo-cabecalho,
+  .estudo section,
+  .sumario,
+  .estudo :global(.compartilhar),
+  .estudo :global(.newsletter) {
+    max-width: calc(var(--measure) + 8rem);
+  }
+
+  .estudo h1 {
+    margin-block-end: var(--space-2);
+  }
+
+  .resumo {
+    margin-block: var(--space-4);
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border-radius: var(--radius);
+  }
+
+  .resumo-titulo {
+    margin-block: 0 var(--space-2);
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .sumario {
+    margin-block-end: var(--space-5);
+    font-family: var(--font-heading);
+  }
+
+  .sumario h2 {
+    margin-block: 0 var(--space-2);
+    font-size: var(--text-sm);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .sumario a {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+  }
+
+  .metricas {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-4) 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @media (min-width: 48em) {
+    .metricas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .metricas li {
+    display: grid;
+    gap: 0.15em;
+    margin: 0;
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border-radius: var(--radius);
+  }
+
+  .metricas strong {
+    font-family: var(--font-heading);
+    font-size: 1.4em;
+  }
+
+  .destaque,
+  .aviso,
+  .painel {
+    padding: var(--space-3);
+    background: var(--color-surface);
+    border-radius: var(--radius);
+  }
+
+  .aviso {
+    border-inline-start: 4px solid var(--color-alerta);
+  }
+
+  .duas-colunas {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  @media (min-width: 56em) {
+    .duas-colunas {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .estudo section,
+    .mapa-caixa,
+    .tabela {
+      max-width: none;
+    }
+  }
+
+  .barras {
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    list-style: none;
+  }
+
+  .barras li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 0.2em var(--space-2);
+    margin: 0 0 var(--space-2);
+  }
+
+  .barra-rotulo {
+    grid-column: 1 / -1;
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+  }
+
+  .barra-trilho {
+    display: flex;
+    overflow: hidden;
+    block-size: 0.7rem;
+    background: var(--color-bg);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+  }
+
+  .barra-preenchimento,
+  .barra-oficial,
+  .barra-estimada {
+    display: block;
+    block-size: 100%;
+  }
+
+  .barra-preenchimento,
+  .barra-oficial {
+    background: var(--color-accent);
+  }
+
+  .barra-estimada {
+    background: var(--color-estimado);
+  }
+
+  .barra-valor,
+  .barra-meta {
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: var(--text-sm);
+  }
+
+  .opcoes-linha {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .escolha,
+  .filtro-mapa {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: var(--tap-target);
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-bg);
+    color: var(--color-text);
+    font: inherit;
+  }
+
+  .filtro-mapa {
+    cursor: pointer;
+    font-family: var(--font-heading);
+  }
+
+  .filtro-mapa[aria-pressed='true'],
+  .escolha:has(input:checked) {
+    border-color: var(--color-accent);
+    box-shadow: inset 0 0 0 1px var(--color-accent);
+  }
+
+  fieldset {
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-block-end: var(--space-2);
+    font-family: var(--font-heading);
+    font-weight: 700;
+  }
+
+  .propriedades {
+    display: grid;
+    gap: var(--space-3);
+    margin: var(--space-4) 0;
+  }
+
+  .propriedades div {
+    padding-block-end: var(--space-2);
+    border-block-end: 1px solid var(--color-border);
+  }
+
+  .propriedades dt {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    color: var(--color-muted);
+  }
+
+  .propriedades dd {
+    margin: 0.2em 0 0;
+  }
+
+  .estado[data-tom='ok'] {
+    color: var(--color-ok);
+    font-weight: 700;
+  }
+
+  .estado[data-tom='alerta'] {
+    color: var(--color-alerta);
+    font-weight: 700;
+  }
+
+  .estado[data-tom='critico'] {
+    color: var(--color-critico);
+    font-weight: 700;
+  }
+
+  .mapa-caixa {
+    position: relative;
+    max-width: 36rem;
+    margin-block: var(--space-3);
+    margin-inline: auto;
+    background: var(--color-agua);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    overflow: hidden;
+  }
+
+  .mapa-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .mapa-vizinho {
+    fill: var(--color-vizinho);
+    stroke: var(--color-border);
+    stroke-width: 1;
+  }
+
+  .mapa-recife {
+    fill: var(--color-terra);
+    stroke: var(--color-text);
+    stroke-width: 1.5;
+  }
+
+  .marcador {
+    position: absolute;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: var(--tap-target);
+    height: var(--tap-target);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+  }
+
+  .marcador-ponto {
+    display: block;
+    width: 0.9rem;
+    height: 0.9rem;
+    background: var(--color-critico);
+    border: 2px solid var(--color-bg);
+    border-radius: 50%;
+  }
+
+  .marcador[data-cat='Obra oficial em curso'] .marcador-ponto {
+    border-radius: 0.15rem;
+    background: var(--color-accent);
+  }
+
+  .marcador[data-cat='Proposta do plano'] .marcador-ponto {
+    border-radius: 0.1rem;
+    background: var(--color-alerta);
+    transform: rotate(45deg);
+  }
+
+  .marcador[hidden],
+  .lista-pontos li[hidden],
+  #portfolio-vazio[hidden],
+  #portfolio-tabela[hidden] {
+    display: none;
+  }
+
+  .marcador[aria-pressed='true'] .marcador-ponto {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+  }
+
+  /* No celular os 44 px dos marcadores se sobrepõem; a lista abaixo vira o controle principal. */
+  @media (max-width: 47.99em) {
+    .marcador {
+      display: none;
+    }
+  }
+
+  .lista-pontos {
+    padding: 0;
+    list-style: none;
+  }
+
+  .lista-pontos li {
+    margin: 0 0 var(--space-2);
+  }
+
+  .ponto-lista {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--tap-target);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-accent);
+    font: inherit;
+    text-align: start;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  .lista-pontos .texto-secundario {
+    display: block;
+  }
+
+  .filtros {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  @media (min-width: 48em) {
+    .filtros {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: end;
+    }
+  }
+
+  .obra-nota {
+    display: block;
+    margin-block-start: 0.25em;
+    font-weight: 400;
+  }
+
+  .passos,
+  .fontes {
+    padding-inline-start: 1.4em;
+  }
+
+  .fontes li + li {
+    margin-block-start: var(--space-3);
+  }
+
+  .fontes span {
+    display: block;
+  }
+</style>
