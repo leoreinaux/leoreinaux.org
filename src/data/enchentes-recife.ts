@@ -233,7 +233,7 @@ export const PONTOS_MAPA: PontoMapa[] = [
     detail: 'Gargalo clássico entre as bacias do Capibaribe e do Jiquiá.',
     category: 'Ponto crítico',
     bacia: 'Jiquiá',
-    situacao: 'Um dos cruzamentos mais citados nos alertas viários em dias de chuva.',
+    situacao: 'Alagamentos em dias de chuva.',
     intervencao: 'Praças de água a montante e ampliação de galerias rumo ao Rio Jiquiá.',
   },
   {
