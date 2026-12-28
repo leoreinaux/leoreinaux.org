@@ -37,7 +37,6 @@ function iniciarSimulador(estudo: HTMLElement) {
       status.dataset.tom = cenario.tom;
     }
     setTexto(estudo, '#cenario-combinacao', `${cenario.chuvaTexto} combinada com maré de ${cenario.mareTexto}`);
-    setTexto(estudo, '#cenario-drenagem', cenario.drenagemGravidade);
     setTexto(estudo, '#cenario-resumo', cenario.resumo);
     setTexto(estudo, '#cenario-resposta', cenario.camadaResposta);
   };

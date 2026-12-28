@@ -8,7 +8,6 @@ import { formatDate } from '../lib/posts';
 import { personNode, websiteNode } from '../lib/jsonld';
 import {
   BACIAS,
-  BARRAGENS_CAPIBARIBE,
   CATEGORIAS_PONTO,
   CHUVAS,
   FONTES,
@@ -24,7 +23,6 @@ import {
 import {
   barrasPorBacia,
   calcularCenario,
-  capacidadeBarragens,
   composicaoPorHorizonte,
   formatBRLMi,
   projetarMapa,
@@ -45,7 +43,6 @@ const barrasIniciais = barrasPorBacia(PORTFOLIO);
 const horizontesIniciais = composicaoPorHorizonte(PORTFOLIO);
 const maxBarra = Math.max(...barrasIniciais.map((b) => b.value), 1);
 const maxHorizonte = Math.max(...horizontesIniciais.map((h) => h.total), 1);
-const maiorBarragem = Math.max(...BARRAGENS_CAPIBARIBE.map((b) => b.value));
 const maiorMare = Math.max(...NIVEIS_MARE_2026.map((n) => n.value));
 const posicao = Object.fromEntries(mapa.pontos.map((p) => [p.id, p]));
 
@@ -95,8 +92,8 @@ const jsonLd = [
         <h2 id="resumo-titulo" class="resumo-titulo">Resumo</h2>
         <p>
           O Recife alaga quando a chuva tropical cai numa planície baixa e a maré alta segura a água nos canais. Este texto
-          junta o que os planos oficiais já publicaram sobre as 5 bacias, as 4 barragens do Capibaribe e a régua de maré de
-          2026, e organiza uma carteira de obras por bacia e horizonte. Os custos oficiais ficam separados das ordens de
+          junta o que as fontes públicas trazem sobre as 5 áreas deste estudo, as barragens do Capibaribe e a régua de maré de
+          2026, e organiza uma carteira de obras por área e horizonte. Os custos oficiais ficam separados das ordens de
           grandeza. O simulador e o mapa servem para explorar o mecanismo, sem substituir modelagem hidráulica.
         </p>
       </section>
@@ -125,8 +122,8 @@ const jsonLd = [
       </p>
       <ul class="metricas">
         <li>
-          <strong>5 bacias</strong>
-          <span>Divisão oficial do PMDR</span>
+          <strong>5 áreas</strong>
+          <span>Agrupamento usado neste estudo</span>
           <span class="texto-secundario">15 sub-bacias e 99 canais cadastrados</span>
         </li>
         <li>
@@ -142,7 +139,7 @@ const jsonLd = [
         <li>
           <strong>{formatBRLMi(totalOficialPortfolio())}</strong>
           <span>Obras oficiais mapeadas na carteira</span>
-          <span class="texto-secundario">Recorte ProMorar/BID + Novo PAC Tejipió</span>
+          <span class="texto-secundario">Três obras com valor publicado, do ProMorar e do Novo PAC</span>
         </li>
       </ul>
       <aside class="destaque">
@@ -157,32 +154,11 @@ const jsonLd = [
 
     <section id="diagnostico" aria-labelledby="diagnostico-titulo">
       <h2 id="diagnostico-titulo">Por que o Recife alaga</h2>
-      <p class="texto-secundario">
-        Capacidades de reservação segundo PERH-PE/APAC e régua de maré prevista para 2026 pela Marinha do Brasil (DHN).
+      <p>
+        Carpina, Jucazinho, Tapacurá e Goitá amortecem cheias vindas do interior, mas não controlam a chuva que cai na cidade.
       </p>
+      <p class="texto-secundario">Régua de maré prevista para 2026 pela Marinha do Brasil (DHN).</p>
       <div class="duas-colunas">
-        <div>
-          <h3>Barragens a montante do Capibaribe</h3>
-          <ul class="barras">
-            {
-              BARRAGENS_CAPIBARIBE.map((b) => (
-                <li>
-                  <span class="barra-rotulo">{b.label}</span>
-                  <span class="barra-trilho" aria-hidden="true">
-                    <span class="barra-preenchimento" style={`inline-size:${((b.value / maiorBarragem) * 100).toFixed(1)}%`} />
-                  </span>
-                  <span class="barra-valor">{b.display}</span>
-                  <span class="barra-meta texto-secundario">{b.meta}</span>
-                </li>
-              ))
-            }
-          </ul>
-          <p>
-            Somam {capacidadeBarragens().toFixed(1).replace('.', ',')} milhões de m³ de capacidade de referência. Protegem
-            contra grandes cheias fluviais como a de 1975 e deixam sem controle a chuva urbana a jusante e as bacias
-            inteiramente urbanas do Tejipió, Jiquiá e Beberibe.
-          </p>
-        </div>
         <div>
           <h3>Régua de maré no Porto do Recife (2026)</h3>
           <ul class="barras">
@@ -199,18 +175,18 @@ const jsonLd = [
             }
           </ul>
           <p>
-            Com amplitude média de 1,58 m e preamares de sizígia na faixa de 2,3 m a 2,6 m, o nível do estuário iguala ou
-            supera a cota de saída de galerias em bairros baixos. Nesses dias, o alagamento aparece até sem chuva.
+            Com amplitude média de 1,58 m, a preamar eleva o nível do estuário e dificulta a saída da água pelas galerias
+            em bairros baixos.
           </p>
         </div>
       </div>
 
-      <div class="tabela" tabindex="0" role="region" aria-label="Bacias do PMDR, eixos críticos e cobertura oficial">
+      <div class="tabela" tabindex="0" role="region" aria-label="Áreas do estudo, eixos críticos e cobertura oficial">
         <table>
-          <caption>As 5 bacias oficiais do PMDR e o que já existe em cada uma</caption>
+          <caption>As 5 áreas do estudo e o que já existe em cada uma</caption>
           <thead>
             <tr>
-              <th scope="col">Bacia (PMDR)</th>
+              <th scope="col">Área do estudo</th>
               <th scope="col">Eixos críticos recorrentes</th>
               <th scope="col">Influência da maré</th>
               <th scope="col">Cobertura oficial atual</th>
@@ -278,10 +254,6 @@ const jsonLd = [
         <div>
           <dt>Cenário selecionado</dt>
           <dd id="cenario-combinacao">{cenarioInicial.chuvaTexto} combinada com maré de {cenarioInicial.mareTexto}</dd>
-        </div>
-        <div>
-          <dt>Eficiência do escoamento por gravidade</dt>
-          <dd id="cenario-drenagem">{cenarioInicial.drenagemGravidade}</dd>
         </div>
         <div>
           <dt>Comportamento esperado na planície</dt>
@@ -365,7 +337,7 @@ const jsonLd = [
           <dd id="ponto-detalhe">{pontoInicial.detail}</dd>
         </div>
         <div>
-          <dt>Situação verificada</dt>
+          <dt>Situação</dt>
           <dd id="ponto-situacao">{pontoInicial.situacao}</dd>
         </div>
         <div>
@@ -420,7 +392,9 @@ const jsonLd = [
       <h2 id="portfolio-titulo">Carteira de obras</h2>
       <p>
         Valores oficiais publicados aparecem separados das ordens de grandeza conceituais estimadas. Os gráficos abaixo
-        acompanham o recorte filtrado.
+        acompanham o recorte filtrado. Em janeiro de 2025, a Prefeitura previa R$ 500 milhões para a macrodrenagem da
+        bacia do Tejipió, incluindo os rios Moxotó e Jiquiá. O valor fica fora da soma porque é uma previsão e pode
+        incluir obras já listadas.
       </p>
       <form id="portfolio-form" class="painel filtros">
         <div>
@@ -494,7 +468,7 @@ const jsonLd = [
                   <td>{o.horizonte}</td>
                   <td>{o.tipo}</td>
                   <td>
-                    {formatBRLMi(o.custoMi)}
+                    {o.id === 'pac-mauriceia-sanbra' ? 'Mais de R$ 60 mi' : formatBRLMi(o.custoMi)}
                     <span class="obra-nota">{o.origem}</span>
                   </td>
                 </tr>
@@ -586,7 +560,7 @@ const jsonLd = [
         <div>
           <h3>O que este estudo conceitual consegue definir</h3>
           <ul>
-            <li>Diagnóstico físico integrado das 5 bacias oficiais, das 4 barragens do Capibaribe e da régua de maré da Marinha.</li>
+            <li>Diagnóstico físico integrado das 5 áreas do estudo, das 4 barragens do Capibaribe e da régua de maré da Marinha.</li>
             <li>Arquitetura em camadas: retenção a montante, parques alagáveis, válvulas anti-retorno, bombeamento e manutenção contínua.</li>
             <li>Priorização inicial por bacia e horizonte, separando contratos oficiais publicados de estimativas conceituais.</li>
             <li>Sequência lógica de fases para embasar debate público técnico.</li>

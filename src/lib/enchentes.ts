@@ -3,7 +3,6 @@
  * Sem dependência do Astro, para rodar também nos testes (`npm test`).
  */
 import {
-  BARRAGENS_CAPIBARIBE,
   FONTES,
   PONTOS_MAPA,
   PORTFOLIO,
@@ -31,10 +30,6 @@ export {
   type Cenario,
   type FiltroPortfolio,
 };
-
-export function capacidadeBarragens(): number {
-  return BARRAGENS_CAPIBARIBE.reduce((acc, b) => acc + b.value, 0);
-}
 
 export function totalOficialPortfolio(obras: readonly Obra[] = PORTFOLIO): number {
   return obras.filter((o) => o.origem === 'Oficial publicado').reduce((acc, o) => acc + o.custoMi, 0);
@@ -134,7 +129,6 @@ export function inventarioDoEstudo() {
     oficiais: PORTFOLIO.filter((o) => o.origem === 'Oficial publicado').length,
     pontos: PONTOS_MAPA.length,
     fontes: FONTES.length,
-    capacidadeBarragens: Number(capacidadeBarragens().toFixed(1)),
     totalOficial: Number(totalOficialPortfolio().toFixed(1)),
   };
 }

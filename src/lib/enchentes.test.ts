@@ -17,21 +17,20 @@ import {
 describe('estudo de enchentes', () => {
   it('preserva o inventário verificado', () => {
     assert.deepEqual(inventarioDoEstudo(), {
-      obras: 12,
-      oficiais: 4,
+      obras: 11,
+      oficiais: 3,
       pontos: 12,
-      fontes: 11,
-      capacidadeBarragens: 640.4,
-      totalOficial: 1011.3,
+      fontes: 12,
+      totalOficial: 111.3,
     });
-    assert.equal(FONTES.length, 11);
+    assert.equal(FONTES.length, 12);
     assert.equal(PONTOS_MAPA.length, 12);
-    assert.equal(PORTFOLIO.filter((o) => o.origem === 'Oficial publicado').length, 4);
+    assert.equal(PORTFOLIO.filter((o) => o.origem === 'Oficial publicado').length, 3);
   });
 
   it('formata custos em milhões e bilhões', () => {
     assert.equal(formatBRLMi(14.3), 'R$ 14,3 mi');
-    assert.equal(formatBRLMi(totalOficialPortfolio()), 'R$ 1,01 bi');
+    assert.equal(formatBRLMi(totalOficialPortfolio()), 'R$ 111,3 mi');
   });
 
   it('separa custo oficial e ordem de grandeza no recorte filtrado', () => {
@@ -42,8 +41,8 @@ describe('estudo de enchentes', () => {
       origem: 'Todas',
     });
     const resumo = resumoPortfolio(soTejipio);
-    assert.equal(resumo.qtd, 5);
-    assert.equal(Number(resumo.oficial.toFixed(1)), 1011.3);
+    assert.equal(resumo.qtd, 4);
+    assert.equal(Number(resumo.oficial.toFixed(1)), 111.3);
     assert.equal(Number(resumo.estimado.toFixed(1)), 410.0);
 
     const soOficial = filtrarPortfolio({
@@ -52,7 +51,7 @@ describe('estudo de enchentes', () => {
       tipo: 'Todos',
       origem: 'Oficial publicado',
     });
-    assert.equal(soOficial.length, 4);
+    assert.equal(soOficial.length, 3);
     assert.ok(soOficial.every((o) => o.origem === 'Oficial publicado'));
   });
 

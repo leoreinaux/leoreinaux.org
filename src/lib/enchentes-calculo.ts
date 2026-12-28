@@ -75,7 +75,6 @@ export interface Cenario {
   risco: number;
   statusLabel: string;
   tom: TomCenario;
-  drenagemGravidade: string;
   resumo: string;
   camadaResposta: string;
   mareTexto: string;
@@ -91,7 +90,6 @@ export function calcularCenario(chuva: NivelChuva, mare: NivelMare, comPlano: bo
 
   let statusLabel = 'Escoamento livre';
   let tom: TomCenario = 'ok';
-  let drenagemGravidade = 'Alta (acima de 85% da capacidade)';
   let resumo =
     'A rede de canais e galerias consegue escoar a chuva por gravidade até a Bacia do Pina sem barramento relevante.';
   let camadaResposta = 'Manutenção preventiva de canais e bocas de lobo.';
@@ -99,7 +97,6 @@ export function calcularCenario(chuva: NivelChuva, mare: NivelMare, comPlano: bo
   if (risco >= 5) {
     statusLabel = 'Colapso generalizado de drenagem';
     tom = 'critico';
-    drenagemGravidade = 'Crítica (abaixo de 25%; refluxo ativo em galerias baixas)';
     resumo =
       'Chuva forte ou extrema combinada com preamar alta bloqueia o escoamento por gravidade nas planícies do Tejipió, Jiquiá, Agamenon e Setúbal.';
     camadaResposta =
@@ -107,14 +104,12 @@ export function calcularCenario(chuva: NivelChuva, mare: NivelMare, comPlano: bo
   } else if (risco >= 3) {
     statusLabel = 'Barramento severo em pontos baixos';
     tom = 'critico';
-    drenagemGravidade = 'Reduzida (30% a 55% nas cotas mais baixas)';
     resumo =
       'Alagamentos significativos em corredores viários baixos como Av. Mascarenhas de Moraes, Av. Recife, Abdias de Carvalho e Av. Agamenon Magalhães.';
     camadaResposta = 'Reservatórios de detenção e válvulas anti-retorno absorvem parte do pico até a maré baixar.';
   } else if (risco >= 2) {
     statusLabel = 'Retenção parcial e pontos isolados';
     tom = 'alerta';
-    drenagemGravidade = 'Moderada (60% a 80%)';
     resumo =
       'Acúmulos localizados em depressões viárias e canais assoreados, com escoamento mais lento durante o pico da preamar.';
     camadaResposta = 'Limpeza contínua dos canais, jardins filtrantes e praças de água controlam a maior parte dos transtornos.';
@@ -124,7 +119,6 @@ export function calcularCenario(chuva: NivelChuva, mare: NivelMare, comPlano: bo
     risco,
     statusLabel,
     tom,
-    drenagemGravidade,
     resumo,
     camadaResposta,
     mareTexto: MARE_TEXTO[mare],

@@ -48,13 +48,6 @@ export const HORIZONTES: Horizonte[] = ['Curto (1–2 anos)', 'Médio (3–5 ano
 export const TIPOS: TipoIntervencao[] = ['Macrodrenagem', 'Infraestrutura verde', 'Controle de maré', 'Manutenção e gestão'];
 export const CATEGORIAS_PONTO: CategoriaPonto[] = ['Ponto crítico', 'Obra oficial em curso', 'Proposta do plano'];
 
-export const BARRAGENS_CAPIBARIBE = [
-  { label: 'Carpina (controle de cheias)', value: 270.0, display: '270,0 mi m³', meta: 'Montante' },
-  { label: 'Jucazinho (abastecimento e amortecimento)', value: 240.8, display: '240,8 mi m³', meta: 'PERH-PE' },
-  { label: 'Tapacurá (abastecimento e cheias)', value: 94.2, display: '94,2 mi m³', meta: 'S. Lourenço' },
-  { label: 'Goitá (controle de cheias)', value: 35.4, display: '35,4 mi m³', meta: 'Glória de Goitá' },
-] as const;
-
 export const NIVEIS_MARE_2026 = [
   { label: 'Menor baixa-mar', value: 0.04, display: '0,04 m' },
   { label: 'Baixa-mar média', value: 0.5, display: '0,50 m' },
@@ -94,7 +87,7 @@ export const PORTFOLIO: Obra[] = [
     tipo: 'Macrodrenagem',
     custoMi: 60.0,
     origem: 'Oficial publicado',
-    notaCusto: 'R$ 60,0 mi (Novo PAC / Ministério das Cidades, jun/2026)',
+    notaCusto: 'Mais de R$ 60 mi (Novo PAC / Ministério das Cidades, jun/2026)',
     impacto: 'Beneficia mais de 19 mil famílias em Jardim São Paulo e Ribeira.',
   },
   {
@@ -117,18 +110,7 @@ export const PORTFOLIO: Obra[] = [
     custoMi: 45.0,
     origem: 'Ordem de grandeza estimada',
     notaCusto: 'R$ 45 mi (estimativa conceitual para Boa Viagem, Pina e Brasília Teimosa)',
-    impacto: 'Evita alagamento sem chuva em marés de sizígia acima de 2,3 m.',
-  },
-  {
-    id: 'promorar-tejipio',
-    nome: 'Macrodrenagem estruturadora da Bacia do Tejipió e urbanização de margens',
-    bacia: 'Tejipió',
-    horizonte: 'Médio (3–5 anos)',
-    tipo: 'Macrodrenagem',
-    custoMi: 900.0,
-    origem: 'Oficial publicado',
-    notaCusto: 'Parcela de macrodrenagem dentro do contrato ProMorar/BID de R$ 2,0 bi',
-    impacto: 'Requalifica calha do Tejipió, amplia parques alagáveis e reduz risco no Ipsep e Av. Recife.',
+    impacto: 'Reduz o refluxo da maré nas saídas das galerias costeiras.',
   },
   {
     id: 'parques-alagaveis-capibaribe',
@@ -207,7 +189,7 @@ export const PONTOS_MAPA: PontoMapa[] = [
     detail: 'Ponto crítico histórico; recebe 5 reservatórios sob pavimento + válvulas flex.',
     category: 'Obra oficial em curso',
     bacia: 'Tejipió',
-    situacao: 'Obras do ProMorar em andamento (jan/2026) e novo reservatório de 6,4 mi L licitado.',
+    situacao: 'Obras do ProMorar em andamento (jan/2026) e novo reservatório de 6,4 mi L em licitação (edital de setembro de 2026).',
     intervencao: 'Reservatórios subterrâneos + válvulas anti-retorno no Canal da Malária.',
   },
   {
@@ -229,7 +211,7 @@ export const PONTOS_MAPA: PontoMapa[] = [
     detail: 'Eixo estrutural na planície do Rio Tejipió, sujeito a refluxo de maré.',
     category: 'Ponto crítico',
     bacia: 'Tejipió',
-    situacao: 'Ponto recorrente em boletins da CTTU durante chuvas intensas.',
+    situacao: 'Alagamentos durante chuvas intensas.',
     intervencao: 'Macrodrenagem do Tejipió e parques alagáveis do ProMorar/BID.',
   },
   {
@@ -240,7 +222,7 @@ export const PONTOS_MAPA: PontoMapa[] = [
     detail: 'Recebe escoamento rápido dos morros sobre planície baixa.',
     category: 'Ponto crítico',
     bacia: 'Tejipió',
-    situacao: "Registro frequente de lâmina d'água em alertas da CTTU.",
+    situacao: "Registro frequente de lâmina d'água em dias de chuva.",
     intervencao: 'Escadarias drenantes nos morros e bacias de retenção no sopé.',
   },
   {
@@ -262,7 +244,7 @@ export const PONTOS_MAPA: PontoMapa[] = [
     detail: 'Canal central sob influência direta da maré do estuário.',
     category: 'Proposta do plano',
     bacia: 'Capibaribe',
-    situacao: 'Transbordamento quando chuva intensa coincide com preamar acima de 2,1 m.',
+    situacao: 'Transbordamento quando chuva intensa coincide com preamar.',
     intervencao: 'Comportas de maré, bombeamento de pico e retenção nos bairros lindeiros.',
   },
   {
@@ -343,8 +325,8 @@ export const REFERENCIAS_INTERNACIONAIS = [
   ],
   [
     'Cloudburst Management Plan (Copenhague)',
-    '2012–2032',
-    'DKK 11 bi / ~€ 1,5 bi (preços 2015, ~300 projetos)',
+    'Desde 2012, prazo mínimo de 20 anos',
+    'DKK 11 bi (preços de 2015, 300 projetos planejados)',
     'Combinar drenagem subterrânea com ruas-canal e parques de superfície gerou economia líquida frente a obras só de tubulação.',
     'Diretriz central para Imbiribeira, Jiquiá e Boa Viagem, onde tubulação isolada não vence a maré.',
   ],
@@ -383,10 +365,16 @@ export const FONTES: Fonte[] = [
     href: 'https://www.gov.br/cidades/pt-br/assuntos/noticias-1/noticia-mcid-n-2243',
   },
   {
-    title: 'Plano Estadual de Recursos Hídricos (PERH-PE) — Barragens do Capibaribe',
-    site: 'APAC',
-    date: '2025',
-    href: 'https://www.apac.pe.gov.br/images/media/1569522441_PERHPE_volume2.pdf',
+    title: 'Recife vai construir reservatório com capacidade para reter 6,4 milhões de litros de água na Imbiribeira',
+    site: 'ProMorar Recife',
+    date: 'Set 2026',
+    href: 'https://promorar.recife.pe.gov.br/recife-vai-construir-reservatorio-com-capacidade-para-reter-64-milhoes-de-litros-de-agua-na-imbiribeira/',
+  },
+  {
+    title: 'Obra de alargamento do Rio Tejipió no Recife chega a 50% de conclusão',
+    site: 'ProMorar Recife',
+    date: 'Jan 2025',
+    href: 'https://promorar.recife.pe.gov.br/obra-de-alargamento-do-rio-tejipio-no-recife-chega-a-50-de-conclusao/',
   },
   {
     title: 'Níveis de maré 2026 (Marinha/DHN) e médias pluviométricas INMET — Porto do Recife',
