@@ -30,6 +30,9 @@ jobs:
       - name: Instalar dependências
         run: npm ci
 
+      - name: Testes da lógica do estudo
+        run: npm test
+
       # Inclui os rascunhos para testar a página de post mesmo antes do primeiro post publicado.
       # Este build só serve para o teste; o deploy gera o seu sem rascunhos.
       - name: Build com rascunhos
