@@ -42,6 +42,9 @@
     "workerd@1.20261217.1": true
   },
   "overrides": {
+    "css-select": "7.0.0",
+    "css-what": "8.1.0",
+    "domutils": "4.1.2",
     "fflate": "0.8.4",
     "undici@7.30.2": "7.30.4",
     "undici@8.13.1": "8.14.1",
